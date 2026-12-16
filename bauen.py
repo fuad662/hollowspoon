@@ -67,12 +67,13 @@ OFFLINE = {'wheresome', 'freelancerito'}
 # (nicht im Repository). So laesst sich eine Seite ansehen, bevor sie online geht.
 VORSCHAU = '--vorschau' in sys.argv
 AUS = set() if VORSCHAU else OFFLINE
-APPS = [app for app in ['shlayolotl', 'mitrechner', 'karma-farmer', 'freelancerito', 'capyroo-run', 'fumuon', 'wimmelino', 'capyroo-world', 'wheresome']
+APPS = [app for app in ['shlayolotl', 'mitrechner', 'karma-farmer', 'freelancerito', 'capyroo-run', 'fumuon', 'wimmelino', 'capyroo-world', 'cute-puzzle-club', 'wheresome']
         if app not in AUS]
 RECHT = {'shlayolotl': '/shlayolotl', 'wheresome': '/wheresome', 'mitrechner': '/mitrechner',
          'karma-farmer': '/karma-farmer', 'freelancerito': '/freelancerito',
          'capyroo-run': '/capyroo-run', 'fumuon': '/fumuon',
-         'wimmelino': '/wimmelino', 'capyroo-world': '/capyroo-world'}
+         'wimmelino': '/wimmelino', 'capyroo-world': '/capyroo-world',
+         'cute-puzzle-club': '/cute-puzzle-club'}
 # Sprachen der App selbst, wo es nicht alle vier der Website sind. Freelancerito gab es am
 # 4.10.2026 zuerst nur auf Deutsch und Englisch; noch am selben Tag kamen Spanisch und
 # Franzoesisch dazu (Englisch ist dort Hauptsprache und Rueckfall). Seitdem spricht jede App
@@ -80,12 +81,17 @@ RECHT = {'shlayolotl': '/shlayolotl', 'wheresome': '/wheresome', 'mitrechner': '
 # die Fotos in ihrer eigenen Sprache. Die Mechanik bleibt fuer eine kuenftige App mit weniger
 # Sprachen.
 APP_SPRACHEN = {}
+# Cute Puzzle Club (16.12.2026) ist ein deutsches Wortraetsel, die App spricht nur Deutsch; ihre
+# Rechtsseite /cute-puzzle-club auch. Wer die Seite auf Englisch, Franzoesisch oder Spanisch liest,
+# bekommt die deutsche Rechtsseite mit Hinweis (AUF_DEUTSCH, bei recht_link).
+APP_SPRACHEN['cute-puzzle-club'] = ['de']
 # Dazu ein Hinweis am Link, damit niemand Franzoesisch erwartet und Englisch bekommt
 # (app_sprache und recht_link, weiter unten bei galerie_html).
 AUF_ENGLISCH = {'de': ' (auf Englisch)', 'en': '', 'fr': ' (en anglais)', 'es': ' (en ingl&eacute;s)'}
+AUF_DEUTSCH = {'de': '', 'en': ' (in German)', 'fr': ' (en allemand)', 'es': ' (en alem&aacute;n)'}
 # Angezeigter Name je App (die Adresse /karma-farmer/ hat einen Bindestrich, der Name nicht).
 NAME = {'karma-farmer': 'Karma Farmer', 'capyroo-run': 'Capyroo Run', 'fumuon': 'Fumuon',
-        'wimmelino': 'Wimmelino', 'capyroo-world': 'Capyroo World'}
+        'wimmelino': 'Wimmelino', 'capyroo-world': 'Capyroo World', 'cute-puzzle-club': 'Cute Puzzle Club'}
 # Apple-ID von Mitrechner: 6818615754 (App Store Connect, 2.10.2026). Ohne Land in der
 # Adresse leitet Apple in den Store des Besuchers weiter; das passt, weil die spanische
 # Fassung fuer Mexiko geschrieben ist und eine /es/-Adresse nach Spanien fuehren wuerde.
@@ -145,11 +151,19 @@ WI_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.wimmelb
 CW_APPSTORE = None
 CW_IM_STORE = False
 CW_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.capyrooworld'
+# Cute Puzzle Club (16.12.2026, User: "auf meiner webseite wie immer auch eine seite anlegen fuer
+# datenschutzerklaerung fuer das game. und auf der homepage ne info zum game"): noch in keinem Store,
+# also "Bald im App Store." statt Knopf, trotzdem auf der Startseite (ausdruecklicher Wunsch, anders
+# als die Regel oben). Bundle-ID und Paketname app.hollowspoon.cutepuzzleclub. Nach Apples Freigabe
+# die Adresse in CPC_APPSTORE und CPC_IM_STORE auf True; Google Play in CPC_PLAY.
+CPC_APPSTORE = None
+CPC_IM_STORE = False
+CPC_PLAY = None
 
 # Datum fuer <lastmod> in der Sitemap. Bewusst von Hand: wer den Inhalt einer
 # Seite aendert, setzt es hoch. Bei jedem Bau automatisch zu stempeln saehe
 # fleissig aus und sagte Google nichts, weil es dann immer "heute" hiesse.
-STAND = '2026-10-27'
+STAND = '2026-12-16'
 
 OG_LOCALE = {'de': 'de_DE', 'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES'}
 OG_BILD = {'start': '/assets/img/og-hollow-spoon.png',
@@ -161,7 +175,8 @@ OG_BILD = {'start': '/assets/img/og-hollow-spoon.png',
            'capyroo-run': '/assets/img/og-capyroo-run.png',
            'fumuon': '/assets/img/og-fumuon.png',
            'wimmelino': '/assets/img/og-wimmelino.png',
-           'capyroo-world': '/assets/img/og-capyroo-world.png'}
+           'capyroo-world': '/assets/img/og-capyroo-world.png',
+           'cute-puzzle-club': '/assets/img/og-cute-puzzle-club.png'}
 
 T = {
     'de': dict(
@@ -1405,6 +1420,125 @@ CWLD_STIL = """
 
 
 # ---------------------------------------------------------------------------
+# Cute Puzzle Club (16.12.2026). Nur, was die App kann (App-Projekt ~/Projects/CutePuzzleClubApp):
+# Buchstabengitter und Kreuzwortraetsel, drei Stufen, Zeit 1, 3 oder 5 Minuten oder ohne Zeit,
+# rund 2.500 Woerter in 44 Themen, die jedes Mal neu gemischt werden, ein Klang bei jedem richtigen
+# Wort, Werbung zwischen den Raetseln (mit "Werbefrei" weg), kein Konto, kein Tracking. Die
+# Raetsel sind deutsch; die App spricht nur Deutsch. Kein Kaufpreis, wie bei den anderen Apps.
+# ---------------------------------------------------------------------------
+
+for _s, (_og, _mehr, _text, _start) in {
+    'de': ('Symbol der App Cute Puzzle Club', 'Mehr zu Cute Puzzle Club',
+           'Buchstabengitter und Kreuzwortr&auml;tsel zum Entspannen: gro&szlig;e Buchstaben, drei '
+           'Stufen, und wer mag, spielt ganz ohne Zeitdruck.', ''),
+    'en': ('Cute Puzzle Club app icon', 'More about Cute Puzzle Club',
+           'Word searches and crosswords to unwind with, in German: big letters, three levels, and '
+           'no clock unless you want one.',
+           ' Cute Puzzle Club, relaxing German word searches and crosswords, for iPhone and Android.'),
+    'fr': ('Ic&ocirc;ne de l&rsquo;application Cute Puzzle Club', 'En savoir plus sur Cute Puzzle Club',
+           'Mots m&ecirc;l&eacute;s et mots crois&eacute;s pour se d&eacute;tendre, en allemand&nbsp;: '
+           'grandes lettres, trois niveaux, et pas de chrono si tu n&rsquo;en veux pas.',
+           ' Cute Puzzle Club, mots m&ecirc;l&eacute;s et mots crois&eacute;s en allemand, pour iPhone et Android.'),
+    'es': ('Icono de la app Cute Puzzle Club', 'M&aacute;s sobre Cute Puzzle Club',
+           'Sopas de letras y crucigramas para relajarse, en alem&aacute;n: letras grandes, tres '
+           'niveles y sin reloj si no lo quieres.',
+           ' Cute Puzzle Club, sopas de letras y crucigramas en alem&aacute;n, para iPhone y Android.'),
+}.items():
+    T[_s]['og_alt']['cute-puzzle-club'] = _og
+    T[_s]['mehr']['cute-puzzle-club'] = _mehr
+    T[_s]['cpc_text'] = _text
+    if 'cute-puzzle-club' not in AUS:
+        T[_s]['beschreibung'] += _start
+
+P['cute-puzzle-club'] = {
+  'de': _seite(
+   titel='Cute Puzzle Club | Buchstabengitter und Kreuzworträtsel',
+   beschreibung='Buchstabengitter und Kreuzworträtsel zum Entspannen: große Buchstaben, drei Stufen, '
+                'mit oder ohne Zeit. Ohne Konto, ohne Tracking.',
+   erster='Zwei Rätsel, die jeder kennt: Im Buchstabengitter suchst du versteckte Wörter, beim '
+          'Kreuzworträtsel trägst du die Begriffe mit einer großen Tastatur ein. Jedes Rätsel hat ein '
+          'Thema, etwa Tiere, Wetter oder Berufe, und wird jedes Mal neu gemischt: rund 2.500 Wörter '
+          'in 44 Themen, die jeder kennt.',
+   h2a='In deinem Tempo',
+   pa='Leicht, Mittel oder Schwer, und dazu 1, 3 oder 5 Minuten, oder ganz ohne Zeit. Die Buchstaben '
+      'sind groß, die Knöpfe auch. Bei jedem richtigen Wort klingt eine kleine Klingel. Und wenn es '
+      'mal hakt, gibt es einen Tipp.',
+   h2b='Werbung nur zwischendurch',
+   pb='Die Rätsel kosten nichts. Zwischen den Rätseln kommt ab und zu Werbung, nie mittendrin. '
+      'Wer keine mehr sehen will, kauft einmal „Werbefrei“, kein Abo.',
+   letzter='Kein Konto, kein Tracking. Was du einstellst, bleibt auf deinem Handy. Cute Puzzle Club '
+           'gibt es auf Deutsch, für iPhone und Android.',
+   shots=['Cute Puzzle Club: die Startseite',
+          'Cute Puzzle Club: ein Buchstabengitter',
+          'Cute Puzzle Club: ein Kreuzworträtsel']),
+  'en': _seite(
+   titel='Cute Puzzle Club | German word searches and crosswords',
+   beschreibung='Relaxing German word searches and crosswords: big letters, three levels, with or '
+                'without a clock. No account, no tracking.',
+   erster='Two puzzles everybody knows: in the word search you hunt for hidden words, in the '
+          'crossword you fill in the answers with a big keyboard. Every puzzle has a theme, like '
+          'animals, weather or jobs, and is shuffled anew every time: about 2,500 everyday words in '
+          '44 themes. The puzzles are in German, so they suit German speakers and learners.',
+   h2a='At your own pace',
+   pa='Easy, medium or hard, and 1, 3 or 5 minutes, or no clock at all. The letters are big, and so '
+      'are the buttons. Every right word rings a little chime. And if you get stuck, there is a hint.',
+   h2b='Ads only in between',
+   pb='The puzzles are free. Now and then an ad shows between puzzles, never in the middle of one. '
+      'If you would rather see none, buy “Werbefrei” (ad-free) once, no subscription.',
+   letzter='No account, no tracking. Your settings stay on your phone. Cute Puzzle Club is in German '
+           'only, for iPhone and Android.',
+   shots=['Cute Puzzle Club: the start screen',
+          'Cute Puzzle Club: a word search',
+          'Cute Puzzle Club: a crossword']),
+  'fr': _seite(
+   titel='Cute Puzzle Club | Mots mêlés et mots croisés en allemand',
+   beschreibung='Mots mêlés et mots croisés en allemand pour se détendre : grandes lettres, trois '
+                'niveaux, avec ou sans chrono. Sans compte, sans suivi.',
+   erster='Deux jeux que tout le monde connaît : dans les mots mêlés, tu cherches des mots cachés ; '
+          'dans les mots croisés, tu écris les réponses avec un grand clavier. Chaque grille a un thème, '
+          'comme les animaux, la météo ou les métiers, et elle est mélangée à chaque fois : environ '
+          '2 500 mots du quotidien dans 44 thèmes. Les grilles sont en allemand, pour ceux qui le '
+          'parlent ou l’apprennent.',
+   h2a='À ton rythme',
+   pa='Facile, moyen ou difficile, et 1, 3 ou 5 minutes, ou pas de chrono du tout. Les lettres sont '
+      'grandes, les boutons aussi. Chaque bon mot fait sonner une petite clochette. Et si tu bloques, '
+      'il y a un indice.',
+   h2b='La pub seulement entre deux grilles',
+   pb='Les grilles sont gratuites. De temps en temps, une pub s’affiche entre deux grilles, jamais '
+      'pendant. Si tu n’en veux plus, achète une fois « Werbefrei » (sans pub), sans abonnement.',
+   letzter='Sans compte, sans suivi. Tes réglages restent sur ton téléphone. Cute Puzzle Club existe '
+           'uniquement en allemand, pour iPhone et Android.',
+   shots=['Cute Puzzle Club : l’écran d’accueil',
+          'Cute Puzzle Club : des mots mêlés',
+          'Cute Puzzle Club : des mots croisés']),
+  'es': _seite(
+   titel='Cute Puzzle Club | Sopas de letras y crucigramas en alemán',
+   beschreibung='Sopas de letras y crucigramas en alemán para relajarse: letras grandes, tres '
+                'niveles, con o sin reloj. Sin cuenta, sin seguimiento.',
+   erster='Dos pasatiempos que todos conocen: en la sopa de letras buscas palabras escondidas, en el '
+          'crucigrama escribes las respuestas con un teclado grande. Cada uno tiene un tema, como '
+          'animales, el tiempo o profesiones, y se mezcla de nuevo cada vez: unas 2.500 palabras del '
+          'día a día en 44 temas. Los pasatiempos están en alemán, para quien lo habla o lo aprende.',
+   h2a='A tu ritmo',
+   pa='Fácil, medio o difícil, y 1, 3 o 5 minutos, o sin reloj. Las letras son grandes, y los botones '
+      'también. Cada palabra correcta suena con una campanita. Y si te atascas, hay una pista.',
+   h2b='Anuncios solo entre medias',
+   pb='Los pasatiempos son gratis. De vez en cuando sale un anuncio entre uno y otro, nunca en medio. '
+      'Si no quieres ver más, compra una vez «Werbefrei» (sin anuncios), sin suscripción.',
+   letzter='Sin cuenta, sin seguimiento. Tus ajustes se quedan en tu celular. Cute Puzzle Club está '
+           'solo en alemán, para iPhone y Android.',
+   shots=['Cute Puzzle Club: la pantalla de inicio',
+          'Cute Puzzle Club: una sopa de letras',
+          'Cute Puzzle Club: un crucigrama']),
+}
+
+CPC_STIL = """
+  /* Cute Puzzle Club: das Flieder der App und des Stream-Programms, dunkle Schrift wie bei Karma Farmer. */
+  .band.cpc { background: linear-gradient(180deg, #F4EEFF 0%, #ECE6FF 55%, #FFF8EF 100%); color: #3B3358; }
+"""
+
+
+# ---------------------------------------------------------------------------
 # Freelancerito (4.10.2026). Nur, was die App wirklich kann (lib/l10n/app_de.arb und README im
 # App-Projekt): Stundenwert, Aufwand in fuenf Teilen, direkte Kosten, Puffer, daraus
 # Mindestpreis, Zielpreis und Premium, alles aus den eigenen Werten und ausdruecklich keine
@@ -1690,7 +1824,7 @@ def sprachleiste(sprache, pfade):
 # Seit 20.10.2026 steht die neueste App immer zuerst (User: "und die neuste app immer zu erst"),
 # auf der Startseite und im Menue. Wer neu online geht, kommt also nach vorn; Freelancerito und
 # Wheresome stehen deshalb schon vorn, solange sie offline (und damit ausgeblendet) sind.
-START_APPS = [a for a in ('wheresome', 'freelancerito', 'wimmelino', 'fumuon', 'karma-farmer', 'mitrechner',
+START_APPS = [a for a in ('wheresome', 'freelancerito', 'cute-puzzle-club', 'wimmelino', 'fumuon', 'karma-farmer', 'mitrechner',
                            'shlayolotl')
               if a not in AUS]
 
@@ -1837,7 +1971,7 @@ def seite(sprache):
 ''' % dict(t, sprache=sprache, pfad=PFAD[sprache],
            kopf=kopf(sprache, PFAD, t['titel'], t['beschreibung']),
            organisation=ORGANISATION,
-           sprachen=sprachleiste(sprache, PFAD), stil=STIL + FUMU_STIL + WIMM_STIL + CAPYHAUS_STIL,
+           sprachen=sprachleiste(sprache, PFAD), stil=STIL + FUMU_STIL + WIMM_STIL + CPC_STIL + CAPYHAUS_STIL,
            capyroo_abschnitt=capyroo_abschnitt(sprache),
            abschnitte=''.join(start_abschnitte(sprache)[app] for app in START_APPS),
            ds_pfad=DS_PFAD[sprache], menue=apps_menue(sprache))
@@ -1927,6 +2061,11 @@ def start_abschnitte(sprache):
            shlayolotl=SHLAY_ABSCHNITT % dict(
                t, sprache=sprache, pfad=PFAD[sprache], symbol_shlay=symbol('shlayolotl'),
                mehr_shlay=t['mehr']['shlayolotl'], shots=shots, shlay_url=SHLAY_URL[sprache]),
+           **{'cute-puzzle-club': '' if 'cute-puzzle-club' in AUS else CPC_ABSCHNITT % dict(
+               t, pfad=PFAD[sprache], symbol_cpc=symbol('cute-puzzle-club'),
+               mehr_cpc=t['mehr']['cute-puzzle-club'],
+               shots_cpc=galerie_html('cute-puzzle-club', sprache, 'shots-cpc', start=True),
+               knoepfe_cpc=knoepfe('cute-puzzle-club', sprache))},
            wimmelino='' if 'wimmelino' in AUS else WI_ABSCHNITT % dict(
                t, pfad=PFAD[sprache], symbol_wi=symbol('wimmelino'),
                mehr_wi=t['mehr']['wimmelino'], shots_wi=galerie_html('wimmelino', sprache, 'shots-wi', start=True),
@@ -1976,6 +2115,26 @@ SHLAY_ABSCHNITT = '''<section class="band shlay" id="shlayolotl" data-name="Shla
   </div>
 </section>
 
+'''
+
+CPC_ABSCHNITT = '''<section class="band cpc" id="cute-puzzle-club" data-name="Cute Puzzle Club">
+  <div class="wrap">
+    <div class="info">
+    <div class="kopf">
+%(symbol_cpc)s
+      <div>
+        <h2><a href="%(pfad)scute-puzzle-club/product/">Cute Puzzle Club</a></h2>
+      </div>
+    </div>
+    <p>%(cpc_text)s</p>
+    <p class="mehr"><a href="%(pfad)scute-puzzle-club/product/">%(mehr_cpc)s</a></p>
+    </div>
+%(shots_cpc)s
+    <div class="kaufen">
+%(knoepfe_cpc)s
+    </div>
+  </div>
+</section>
 '''
 
 WI_ABSCHNITT = '''<section class="band wimm" id="wimmelino" data-name="Wimmelino">
@@ -2139,14 +2298,15 @@ PUNKTE_SKRIPT = '''<script>
 
 def app_sprache(app, sprache):
     """Die Sprache, in der die App (und ihre Rechtsseite) einem Besucher dieser Seite begegnet."""
-    return sprache if sprache in APP_SPRACHEN.get(app, SPRACHEN) else 'en'
+    eigene = APP_SPRACHEN.get(app, SPRACHEN)
+    return sprache if sprache in eigene else ('en' if 'en' in eigene else eigene[0])
 
 
 def recht_link(app, sprache):
     """Adresse und Text des Links auf die Rechtsseite einer App, in der Sprache der Seite,
     soweit die Rechtsseite sie hat."""
     s = app_sprache(app, sprache)
-    text = T[sprache]['support_recht'] + (AUF_ENGLISCH[sprache] if s != sprache else '')
+    text = T[sprache]['support_recht'] + ((AUF_DEUTSCH if s == 'de' else AUF_ENGLISCH)[sprache] if s != sprache else '')
     return '%s#%s' % (RECHT[app], s), text
 
 
@@ -2192,7 +2352,7 @@ PLAY_MARKEN = {
 
 
 PLAY_URL = {'mitrechner': MITR_PLAY, 'karma-farmer': KF_PLAY, 'freelancerito': FL_PLAY, 'fumuon': FU_PLAY,
-            'wimmelino': WI_PLAY, 'capyroo-world': CW_PLAY}
+            'wimmelino': WI_PLAY, 'capyroo-world': CW_PLAY, 'cute-puzzle-club': CPC_PLAY}
 # Solange das offizielle Abzeichen fehlt, ein schlichter Textlink (den Namen im Text zu
 # nennen erlaubt Google ohne Abzeichen-Bedingungen).
 PLAY_TEXT = {'de': 'Auch bei Google Play', 'en': 'Also on Google Play',
@@ -2228,7 +2388,8 @@ def knoepfe(app, sprache):
     if ((app == 'mitrechner' and not MITR_IM_STORE) or (app == 'karma-farmer' and not KF_IM_STORE)
             or (app == 'freelancerito' and not FL_IM_STORE)
             or (app == 'capyroo-run' and not CR_IM_STORE) or (app == 'fumuon' and not FU_IM_STORE)
-            or (app == 'capyroo-world' and not CW_IM_STORE)):
+            or (app == 'capyroo-world' and not CW_IM_STORE)
+            or (app == 'cute-puzzle-club' and not CPC_IM_STORE)):
         html = '    <p class="soon">%s</p>' % MITR_BALD[sprache]
         # Schon bei Google Play, aber noch nicht bei Apple (Fumuon): Google Play steht trotzdem da,
         # als Abzeichen, sobald es vorliegt, sonst als Textlink.
@@ -2242,7 +2403,7 @@ def knoepfe(app, sprache):
     ziel = {'shlayolotl': SHLAY_URL[sprache], 'mitrechner': MITR_APPSTORE[sprache],
             'karma-farmer': KF_APPSTORE, 'freelancerito': FL_APPSTORE,
             'capyroo-run': CR_APPSTORE, 'fumuon': FU_APPSTORE, 'wimmelino': WI_APPSTORE,
-            'capyroo-world': CW_APPSTORE}.get(app) or '#'
+            'capyroo-world': CW_APPSTORE, 'cute-puzzle-club': CPC_APPSTORE}.get(app) or '#'
     html = ('    <a class="badge" href="%s">\n'
             '      <img src="/assets/img/appstore-%s.svg" alt="%s" width="120" height="40">\n'
             '    </a>' % (ziel, sprache, t['badge_alt']))
@@ -2269,7 +2430,7 @@ def produkt_seite(app, sprache):
     pfade = produkt_pfade(app)
 
     if app in ('shlayolotl', 'mitrechner', 'karma-farmer', 'freelancerito', 'capyroo-run', 'fumuon',
-               'wimmelino', 'capyroo-world'):
+               'wimmelino', 'capyroo-world', 'cute-puzzle-club'):
         oben = ''
         text = ('      <p>%(erster)s</p>\n'
                 + ('      <h2>%(h2sim)s</h2>\n'
@@ -2283,7 +2444,8 @@ def produkt_seite(app, sprache):
         unten = unten_html(app, sprache, 'shots')
         lead = {'shlayolotl': t['shlay_text'], 'mitrechner': t['mitr_text'], 'karma-farmer': t['kf_text'],
                 'freelancerito': t['fl_text'], 'capyroo-run': t['cr_text'], 'fumuon': t['fu_text'],
-                'wimmelino': t['wi_text'], 'capyroo-world': t['cw_text']}[app]
+                'wimmelino': t['wi_text'], 'capyroo-world': t['cw_text'],
+                'cute-puzzle-club': t['cpc_text']}[app]
         # Ohne Bilderreihe keine Punkte, also auch kein Skript dafuer.
         skript = PUNKTE_SKRIPT if reihe else ''
     else:
@@ -2348,10 +2510,10 @@ def produkt_seite(app, sprache):
 ''' % dict(t, sprache=sprache, startpfad=PFAD[sprache],
            kopf=kopf(sprache, pfade, p['titel'], p['beschreibung'], bild=app),
            stil=STIL + {'capyroo-run': CAPY_STIL, 'fumuon': FUMU_STIL, 'wimmelino': WIMM_STIL,
-                         'capyroo-world': CWLD_STIL}.get(app, ''),
+                         'capyroo-world': CWLD_STIL, 'cute-puzzle-club': CPC_STIL}.get(app, ''),
            klasse={'shlayolotl': 'shlay', 'mitrechner': 'mitr', 'karma-farmer': 'karma',
                    'freelancerito': 'freel', 'capyroo-run': 'capy', 'fumuon': 'fumu',
-                   'wimmelino': 'wimm', 'capyroo-world': 'cwld'}.get(app, 'where'),
+                   'wimmelino': 'wimm', 'capyroo-world': 'cwld', 'cute-puzzle-club': 'cpc'}.get(app, 'where'),
            symbol=symbol(app), oben=oben, name=NAME.get(app, app.capitalize()), lead=lead,
            text=text, unten=unten, recht_href=recht_link(app, sprache)[0], recht_text=recht_link(app, sprache)[1],
            sprachen=sprachleiste(sprache, pfade), ds_pfad=DS_PFAD[sprache],
@@ -2784,7 +2946,7 @@ if __name__ == '__main__':
     ZIEL = os.path.join(ROOT, '.vorschau') if VORSCHAU else ROOT
     if VORSCHAU:
         os.makedirs(ZIEL, exist_ok=True)
-        for teil in ('assets', 'mitrechner.html', 'karma-farmer.html', 'freelancerito.html', 'capyroo-run.html', 'fumuon.html', 'wimmelino.html', 'capyroo-world.html', 'shlayolotl.html',
+        for teil in ('assets', 'mitrechner.html', 'karma-farmer.html', 'freelancerito.html', 'capyroo-run.html', 'fumuon.html', 'wimmelino.html', 'capyroo-world.html', 'cute-puzzle-club.html', 'shlayolotl.html',
                      'wheresome.html', 'impressum.html'):
             verweis = os.path.join(ZIEL, teil)
             if not os.path.lexists(verweis):

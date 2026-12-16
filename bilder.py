@@ -145,3 +145,12 @@ cw = Image.open(os.path.join(IMG, 'capyroo-world.png')).convert('RGB')
 karte('capyroo-world', CW_BAND, rund(cw, 112), 380)
 klein('capyroo-world', (256, 512))
 galerie('capyroo-world')
+
+
+# Cute Puzzle Club (16.12.2026): Symbol aus dem App-Projekt
+# (~/Projects/CutePuzzleClubApp, AppIcon 1024 px), Karte auf dem Flieder der Startseiten-Karte.
+cpc = Image.open(os.path.expanduser('~/Projects/CutePuzzleClubApp/ios/Runner/Assets.xcassets/'
+                                    'AppIcon.appiconset/Icon-App-1024x1024@1x.png')).convert('RGB')
+cpc.resize((512, 512), Image.LANCZOS).save(os.path.join(IMG, 'cute-puzzle-club.png'), optimize=True)
+karte('cute-puzzle-club', '#ECE6FF', rund(cpc.resize((512, 512), Image.LANCZOS), 112), 380)
+klein('cute-puzzle-club', (256, 512))

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hollow Spoon | Apps y juegos</title>
-<meta name="description" content="Hollow Spoon crea apps que hacen una cosa: Shlayolotl, tres en raya con ajolotes, en el App Store. Mitrechner, la lista de compras que te dice cu&aacute;nto llevas, para iPhone y Android. Karma Farmer, una buena acci&oacute;n al d&iacute;a, para iPhone y Android. Fumuon, el juego de ritmo en el que t&uacute; tocas la melod&iacute;a. Wimmelino, objetos escondidos en 14 ciudades ilustradas, para iPhone y Android.">
+<meta name="description" content="Hollow Spoon crea apps que hacen una cosa: Shlayolotl, tres en raya con ajolotes, en el App Store. Mitrechner, la lista de compras que te dice cu&aacute;nto llevas, para iPhone y Android. Karma Farmer, una buena acci&oacute;n al d&iacute;a, para iPhone y Android. Fumuon, el juego de ritmo en el que t&uacute; tocas la melod&iacute;a. Wimmelino, objetos escondidos en 14 ciudades ilustradas, para iPhone y Android. Cute Puzzle Club, sopas de letras y crucigramas en alem&aacute;n, para iPhone y Android.">
 <link rel="canonical" href="https://hollowspoon.app/es/">
 <link rel="alternate" hreflang="de" href="https://hollowspoon.app/">
 <link rel="alternate" hreflang="en" href="https://hollowspoon.app/en/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Hollow Spoon">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hollow Spoon | Apps y juegos">
-<meta property="og:description" content="Hollow Spoon crea apps que hacen una cosa: Shlayolotl, tres en raya con ajolotes, en el App Store. Mitrechner, la lista de compras que te dice cu&aacute;nto llevas, para iPhone y Android. Karma Farmer, una buena acci&oacute;n al d&iacute;a, para iPhone y Android. Fumuon, el juego de ritmo en el que t&uacute; tocas la melod&iacute;a. Wimmelino, objetos escondidos en 14 ciudades ilustradas, para iPhone y Android.">
+<meta property="og:description" content="Hollow Spoon crea apps que hacen una cosa: Shlayolotl, tres en raya con ajolotes, en el App Store. Mitrechner, la lista de compras que te dice cu&aacute;nto llevas, para iPhone y Android. Karma Farmer, una buena acci&oacute;n al d&iacute;a, para iPhone y Android. Fumuon, el juego de ritmo en el que t&uacute; tocas la melod&iacute;a. Wimmelino, objetos escondidos en 14 ciudades ilustradas, para iPhone y Android. Cute Puzzle Club, sopas de letras y crucigramas en alem&aacute;n, para iPhone y Android.">
 <meta property="og:url" content="https://hollowspoon.app/es/">
 <meta property="og:image" content="https://hollowspoon.app/assets/img/og-hollow-spoon.png">
 <meta property="og:image:width" content="1200">
@@ -262,6 +262,9 @@
   /* Wimmelino: das Hafenwasser der Staedte, hell auf tiefem Blau. */
   .band.wimm { background: linear-gradient(180deg, #0C3F66 0%, #155A8C 55%, #1F72A8 100%); color: #F2F8FC; }
 
+  /* Cute Puzzle Club: das Flieder der App und des Stream-Programms, dunkle Schrift wie bei Karma Farmer. */
+  .band.cpc { background: linear-gradient(180deg, #F4EEFF 0%, #ECE6FF 55%, #FFF8EF 100%); color: #3B3358; }
+
   /* Der Capyroo-Abschnitt unter der App-Reihe: Abendhimmel wie in den Spielen, zwei Karten. */
   .band.capyhaus { background: linear-gradient(180deg, #1B1646 0%, #3C2A74 60%, #5E2A78 100%); color: #F6F1FF;
                    margin-top: 56px; }
@@ -288,7 +291,7 @@
 <div class="wrap">
   <nav>
     <span class="mark"><a href="/es/"><img src="/assets/img/wortmarke-schwarz.png" alt="Hollow Spoon" width="1033" height="158" style="height:22px;width:auto"></a></span>
-    <div class="rechts"><details class="menue"><summary>Apps</summary><div class="liste"><a href="/es/#wimmelino"><img src="/assets/img/wimmelino-256.webp" alt="" width="28" height="28">Wimmelino</a><a href="/es/#fumuon"><img src="/assets/img/fumuon-256.webp" alt="" width="28" height="28">Fumuon</a><a href="/es/#karma-farmer"><img src="/assets/img/karma-farmer-256.webp" alt="" width="28" height="28">Karma Farmer</a><a href="/es/#mitrechner"><img src="/assets/img/mitrechner-256.webp" alt="" width="28" height="28">Mitrechner</a><a href="/es/#shlayolotl"><img src="/assets/img/shlayolotl-256.webp" alt="" width="28" height="28">Shlayolotl</a></div></details><script>
+    <div class="rechts"><details class="menue"><summary>Apps</summary><div class="liste"><a href="/es/#cute-puzzle-club"><img src="/assets/img/cute-puzzle-club-256.webp" alt="" width="28" height="28">Cute Puzzle Club</a><a href="/es/#wimmelino"><img src="/assets/img/wimmelino-256.webp" alt="" width="28" height="28">Wimmelino</a><a href="/es/#fumuon"><img src="/assets/img/fumuon-256.webp" alt="" width="28" height="28">Fumuon</a><a href="/es/#karma-farmer"><img src="/assets/img/karma-farmer-256.webp" alt="" width="28" height="28">Karma Farmer</a><a href="/es/#mitrechner"><img src="/assets/img/mitrechner-256.webp" alt="" width="28" height="28">Mitrechner</a><a href="/es/#shlayolotl"><img src="/assets/img/shlayolotl-256.webp" alt="" width="28" height="28">Shlayolotl</a></div></details><script>
   document.addEventListener('click', function (e) {
     document.querySelectorAll('details.menue[open]').forEach(function (m) {
       if (!m.contains(e.target) || e.target.closest('.liste a')) m.removeAttribute('open');
@@ -312,6 +315,27 @@
 
 <div class="apps" id="apps">
 <div class="apps-reihe" id="apps-reihe">
+<section class="band cpc" id="cute-puzzle-club" data-name="Cute Puzzle Club">
+  <div class="wrap">
+    <div class="info">
+    <div class="kopf">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/cute-puzzle-club-256.webp 256w, /assets/img/cute-puzzle-club-512.webp 512w" sizes="112px">
+        <img class="icon" src="/assets/img/cute-puzzle-club.png" alt="" width="256" height="256">
+      </picture>
+      <div>
+        <h2><a href="/es/cute-puzzle-club/product/">Cute Puzzle Club</a></h2>
+      </div>
+    </div>
+    <p>Sopas de letras y crucigramas para relajarse, en alem&aacute;n: letras grandes, tres niveles y sin reloj si no lo quieres.</p>
+    <p class="mehr"><a href="/es/cute-puzzle-club/product/">M&aacute;s sobre Cute Puzzle Club</a></p>
+    </div>
+
+    <div class="kaufen">
+    <p class="soon">Muy pronto en el App Store.</p>
+    </div>
+  </div>
+</section>
 <section class="band wimm" id="wimmelino" data-name="Wimmelino">
   <div class="wrap">
     <div class="info">
