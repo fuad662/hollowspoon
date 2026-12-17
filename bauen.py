@@ -155,10 +155,12 @@ CW_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.capyroo
 # datenschutzerklaerung fuer das game. und auf der homepage ne info zum game"): noch in keinem Store,
 # also "Bald im App Store." statt Knopf, trotzdem auf der Startseite (ausdruecklicher Wunsch, anders
 # als die Regel oben). Bundle-ID und Paketname app.hollowspoon.cutepuzzleclub. Nach Apples Freigabe
-# die Adresse in CPC_APPSTORE und CPC_IM_STORE auf True; Google Play in CPC_PLAY.
+# die Adresse in CPC_APPSTORE und CPC_IM_STORE auf True. Seit 17.12.2026 bei Google Play (Produktion
+# freigegeben, Eintrag geprueft; User: "auf meiner webseite das schon aktualisieren mit dem button fuer
+# google play"), bei Apple noch in der Pruefung: "Bald im App Store." plus Google-Play-Abzeichen.
 CPC_APPSTORE = None
 CPC_IM_STORE = False
-CPC_PLAY = None
+CPC_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.cutepuzzleclub'
 
 # Datum fuer <lastmod> in der Sitemap. Bewusst von Hand: wer den Inhalt einer
 # Seite aendert, setzt es hoch. Bei jedem Bau automatisch zu stempeln saehe
