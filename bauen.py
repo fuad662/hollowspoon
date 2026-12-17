@@ -67,13 +67,13 @@ OFFLINE = {'wheresome', 'freelancerito'}
 # (nicht im Repository). So laesst sich eine Seite ansehen, bevor sie online geht.
 VORSCHAU = '--vorschau' in sys.argv
 AUS = set() if VORSCHAU else OFFLINE
-APPS = [app for app in ['shlayolotl', 'mitrechner', 'karma-farmer', 'freelancerito', 'capyroo-run', 'fumuon', 'wimmelino', 'capyroo-world', 'cute-puzzle-club', 'wheresome']
+APPS = [app for app in ['shlayolotl', 'mitrechner', 'karma-farmer', 'freelancerito', 'capyroo-run', 'fumuon', 'wimmelino', 'capyroo-world', 'cute-puzzle-club', 'shawarma-simulator', 'wheresome']
         if app not in AUS]
 RECHT = {'shlayolotl': '/shlayolotl', 'wheresome': '/wheresome', 'mitrechner': '/mitrechner',
          'karma-farmer': '/karma-farmer', 'freelancerito': '/freelancerito',
          'capyroo-run': '/capyroo-run', 'fumuon': '/fumuon',
          'wimmelino': '/wimmelino', 'capyroo-world': '/capyroo-world',
-         'cute-puzzle-club': '/cute-puzzle-club'}
+         'cute-puzzle-club': '/cute-puzzle-club', 'shawarma-simulator': '/shawarma-simulator'}
 # Sprachen der App selbst, wo es nicht alle vier der Website sind. Freelancerito gab es am
 # 4.10.2026 zuerst nur auf Deutsch und Englisch; noch am selben Tag kamen Spanisch und
 # Franzoesisch dazu (Englisch ist dort Hauptsprache und Rueckfall). Seitdem spricht jede App
@@ -91,7 +91,8 @@ AUF_ENGLISCH = {'de': ' (auf Englisch)', 'en': '', 'fr': ' (en anglais)', 'es': 
 AUF_DEUTSCH = {'de': '', 'en': ' (in German)', 'fr': ' (en allemand)', 'es': ' (en alem&aacute;n)'}
 # Angezeigter Name je App (die Adresse /karma-farmer/ hat einen Bindestrich, der Name nicht).
 NAME = {'karma-farmer': 'Karma Farmer', 'capyroo-run': 'Capyroo Run', 'fumuon': 'Fumuon',
-        'wimmelino': 'Wimmelino', 'capyroo-world': 'Capyroo World', 'cute-puzzle-club': 'Cute Puzzle Club'}
+        'wimmelino': 'Wimmelino', 'capyroo-world': 'Capyroo World', 'cute-puzzle-club': 'Cute Puzzle Club',
+        'shawarma-simulator': 'Shawarma Simulator'}
 # Apple-ID von Mitrechner: 6818615754 (App Store Connect, 2.10.2026). Ohne Land in der
 # Adresse leitet Apple in den Store des Besuchers weiter; das passt, weil die spanische
 # Fassung fuer Mexiko geschrieben ist und eine /es/-Adresse nach Spanien fuehren wuerde.
@@ -161,11 +162,19 @@ CW_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.capyroo
 CPC_APPSTORE = None
 CPC_IM_STORE = False
 CPC_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.cutepuzzleclub'
+# Shawarma Simulator (18.12.2026, User: "der shawarma simulator ist noch gar nicht da auf der webseite? an
+# platz 3 bitte"): bei Google Play (Paketname app.hollowspoon.donerspit, Eintrag geprueft), im App Store
+# noch nicht (iTunes-Lookup leer), also "Bald im App Store." plus Google-Play-Abzeichen. Die Rechtsseite
+# /shawarma-simulator kommt aus dem Spiel-Repository (~/doener_spiess), nicht aus bauen.py. Nach Apples
+# Freigabe die Adresse in SH_APPSTORE und SH_IM_STORE auf True.
+SH_APPSTORE = None
+SH_IM_STORE = False
+SH_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.donerspit'
 
 # Datum fuer <lastmod> in der Sitemap. Bewusst von Hand: wer den Inhalt einer
 # Seite aendert, setzt es hoch. Bei jedem Bau automatisch zu stempeln saehe
 # fleissig aus und sagte Google nichts, weil es dann immer "heute" hiesse.
-STAND = '2026-12-17'
+STAND = '2026-12-18'
 
 OG_LOCALE = {'de': 'de_DE', 'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES'}
 OG_BILD = {'start': '/assets/img/og-hollow-spoon.png',
@@ -178,7 +187,8 @@ OG_BILD = {'start': '/assets/img/og-hollow-spoon.png',
            'fumuon': '/assets/img/og-fumuon.png',
            'wimmelino': '/assets/img/og-wimmelino.png',
            'capyroo-world': '/assets/img/og-capyroo-world.png',
-           'cute-puzzle-club': '/assets/img/og-cute-puzzle-club.png'}
+           'cute-puzzle-club': '/assets/img/og-cute-puzzle-club.png',
+           'shawarma-simulator': '/assets/img/og-shawarma-simulator.png'}
 
 T = {
     'de': dict(
@@ -1521,6 +1531,133 @@ CPC_STIL = """
 
 
 # ---------------------------------------------------------------------------
+# Shawarma Simulator (18.12.2026). Dieselben Aussagen wie im Store (doener_spiess/store/texte.md): der
+# Spiess gart in drei Zonen, schneiden, wo es goldbraun ist, drei Fehler oder Feuer beenden die Runde,
+# Goldstern und Knochen, Ereignisse (Rausch, Stichflamme, schmales Goldfenster), Combo bis dreifach,
+# fuenf Messer und vier Grills als Einzelkaeufe, Werbung zwischen den Runden (mit "Werbefrei" weg),
+# kein Konto, offline, vier Sprachen. Bilder: Store-Bilder 1, 2 und 4 (App Store 6,9 Zoll).
+# ---------------------------------------------------------------------------
+
+for _s, (_og, _mehr, _text, _start) in {
+    'de': ('Symbol des Spiels Shawarma Simulator', 'Mehr zum Shawarma Simulator',
+           'Der D&ouml;nerspie&szlig; dreht sich, und du schneidest genau da, wo das Fleisch gerade '
+           'goldbraun ist. Aber der Grill wird immer schneller.', ''),
+    'en': ('Shawarma Simulator game icon', 'More about Shawarma Simulator',
+           'The shawarma turns, and you slice right where the meat is golden brown. But the grill '
+           'keeps getting faster.',
+           ' Shawarma Simulator, slice where it is golden, for Android.'),
+    'fr': ('Ic&ocirc;ne du jeu Shawarma Simulator', 'En savoir plus sur Shawarma Simulator',
+           'La broche tourne, et tu coupes pile l&agrave; o&ugrave; la viande est dor&eacute;e. '
+           'Mais le gril va de plus en plus vite.',
+           ' Shawarma Simulator, coupe l&agrave; o&ugrave; c&rsquo;est dor&eacute;, pour Android.'),
+    'es': ('Icono del juego Shawarma Simulator', 'M&aacute;s sobre Shawarma Simulator',
+           'El espeto gira, y cortas justo donde la carne est&aacute; dorada. Pero la parrilla va '
+           'cada vez m&aacute;s r&aacute;pido.',
+           ' Shawarma Simulator, corta donde est&eacute; dorado, para Android.'),
+}.items():
+    T[_s]['og_alt']['shawarma-simulator'] = _og
+    T[_s]['mehr']['shawarma-simulator'] = _mehr
+    T[_s]['sh_text'] = _text
+    if 'shawarma-simulator' not in AUS:
+        T[_s]['beschreibung'] += _start
+
+P['shawarma-simulator'] = {
+  'de': _seite(
+   titel='Shawarma Simulator | Schneid, wo es goldbraun ist',
+   beschreibung='Der Dönerspieß dreht sich, und du schneidest genau da, wo es goldbraun ist. Aber der '
+                'Grill wird immer schneller. Für Android.',
+   erster='Das Fleisch gart in drei Zonen: oben, Mitte, unten. Jede wird zu einer anderen Zeit '
+          'goldbraun, und jede hat ihre eigene kleine Leiste. Du wischst genau da drüber, wo es gerade '
+          'goldbraun ist, und das Messer schneidet eine Scheibe ab. Zu roh oder zu dunkel ist ein '
+          'Fehler. Drei Fehler, und die Runde ist vorbei. Und lässt du eine Stelle zu lange liegen, geht '
+          'der Döner in Flammen auf.',
+   h2a='Goldstern, kein Knochen',
+   pa='Ab und zu sitzt ein Goldstern auf dem Fleisch, der gibt ordentlich Extrapunkte. Oder da ist ein '
+      'Knochen, da schneidest du besser nicht rein. Der Grill wird immer heißer, und alle paar Sekunden '
+      'passiert was Neues: ein Rausch mit doppelten Punkten, eine Stichflamme oder ein ganz schmales '
+      'Goldfenster. Mehrere perfekte Schnitte hintereinander geben eine Combo, bis dreifach.',
+   h2b='Dein Messer, dein Grill',
+   pb='Fünf Messer und vier Grills zum Umstylen. Die Standard-Skins sind gratis, die anderen kaufst du '
+      'einzeln, kein Abo. Sie sehen nur anders aus, am Spiel ändern sie nichts.',
+   letzter='Ab und zu kommt Werbung zwischen zwei Runden, nie mittendrin. Mit „Werbefrei“ ist sie ganz '
+           'weg. Kein Konto, läuft auch ohne Internet. Auf Deutsch, Englisch, Französisch und Spanisch.',
+   shots=['Shawarma Simulator: der Spieß, goldbraun angeschnitten',
+          'Shawarma Simulator: ein Goldstern und ein Knochen auf dem Fleisch',
+          'Shawarma Simulator: der Döner brennt']),
+  'en': _seite(
+   titel='Shawarma Simulator | Slice where it is golden',
+   beschreibung='The shawarma turns, and you slice right where it is golden brown. But the grill keeps '
+                'getting faster. For Android.',
+   erster='The meat cooks in three zones: top, middle, bottom. Each one turns golden at a different '
+          'time, and each has its own little bar. You swipe right where it is golden brown, and the '
+          'knife cuts off a slice. Too raw or too dark is a mistake. Three mistakes and the round is '
+          'over. And if you leave a spot too long, the shawarma catches fire.',
+   h2a='Gold star, not a bone',
+   pa='Now and then a gold star sits on the meat, and it gives you a nice pile of bonus points. Or '
+      'there is a bone: better not cut into that one. The grill keeps getting hotter, and every few '
+      'seconds something new happens: a rush with double points, a flare, or a very narrow golden '
+      'window. Several perfect cuts in a row give you a combo, up to three times.',
+   h2b='Your knife, your grill',
+   pb='Five knives and four grills to restyle. The default skins are free, the others you buy one by '
+      'one, no subscription. They only change the look, never the game.',
+   letzter='Now and then an ad comes between two rounds, never mid round. “Remove Ads” takes them '
+           'away for good. No account, works without internet. In English, German, French and Spanish.',
+   shots=['Shawarma Simulator: the spit, sliced where it is golden',
+          'Shawarma Simulator: a gold star and a bone on the meat',
+          'Shawarma Simulator: the shawarma is on fire']),
+  'fr': _seite(
+   titel='Shawarma Simulator | Coupe là où c’est doré',
+   beschreibung='La broche tourne, et tu coupes pile là où c’est doré. Mais le gril va de plus en plus '
+                'vite. Pour Android.',
+   erster='La viande cuit en trois zones : en haut, au milieu, en bas. Chacune dore à un autre moment, '
+          'et chacune a sa petite barre. Tu glisses le doigt pile là où c’est doré, et le couteau coupe '
+          'une tranche. Trop cuit ou pas assez, c’est une erreur. Trois erreurs, et la partie est finie. '
+          'Et si tu laisses un endroit trop longtemps, le döner prend feu.',
+   h2a='Étoile d’or, pas d’os',
+   pa='De temps en temps, une étoile d’or est posée sur la viande, et elle rapporte pas mal de points '
+      'en plus. Ou alors c’est un os : mieux vaut ne pas couper dedans. Le gril chauffe de plus en '
+      'plus, et toutes les quelques secondes il se passe quelque chose : une frénésie avec points '
+      'doublés, une flamme ou une fenêtre dorée toute fine. Plusieurs coupes parfaites d’affilée '
+      'donnent un combo, jusqu’à trois fois plus.',
+   h2b='Ton couteau, ton gril',
+   pb='Cinq couteaux et quatre grils pour changer de look. Les skins de base sont gratuits, les autres '
+      's’achètent un par un, sans abonnement. Ils changent seulement l’apparence, jamais le jeu.',
+   letzter='De temps en temps, une pub arrive entre deux parties, jamais pendant. Avec « Sans pub », '
+           'elles disparaissent pour de bon. Pas de compte, fonctionne sans internet. En français, '
+           'anglais, allemand et espagnol.',
+   shots=['Shawarma Simulator : la broche, coupée là où c’est doré',
+          'Shawarma Simulator : une étoile d’or et un os sur la viande',
+          'Shawarma Simulator : le döner prend feu']),
+  'es': _seite(
+   titel='Shawarma Simulator | Corta donde esté dorado',
+   beschreibung='El espeto gira, y cortas justo donde está dorado. Pero la parrilla va cada vez más '
+                'rápido. Para Android.',
+   erster='La carne se hace en tres zonas: arriba, en medio y abajo. Cada una se dora en un momento '
+          'distinto, y cada una tiene su propia barrita. Deslizas el dedo justo donde está dorada, y el '
+          'cuchillo corta una loncha. Muy cruda o muy oscura es un fallo. Tres fallos, y la partida '
+          'termina. Y si dejas un sitio demasiado tiempo, el döner se prende fuego.',
+   h2a='Estrella sí, hueso no',
+   pa='De vez en cuando hay una estrella de oro sobre la carne, y te da un buen puñado de puntos extra. '
+      'O hay un hueso: mejor no cortar ahí. La parrilla se calienta cada vez más, y cada pocos segundos '
+      'pasa algo nuevo: un frenesí con puntos dobles, una llamarada o una ventana dorada muy estrecha. '
+      'Varios cortes perfectos seguidos dan un combo, hasta el triple.',
+   h2b='Tu cuchillo, tu parrilla',
+   pb='Cinco cuchillos y cuatro parrillas para cambiar el estilo. Los aspectos básicos son gratis, los '
+      'demás se compran uno a uno, sin suscripción. Solo cambian el aspecto, nunca el juego.',
+   letzter='De vez en cuando sale un anuncio entre dos partidas, nunca en medio. Con «Sin anuncios» '
+           'desaparecen del todo. Sin cuenta, funciona sin internet. En español, inglés, alemán y francés.',
+   shots=['Shawarma Simulator: el espeto, cortado donde está dorado',
+          'Shawarma Simulator: una estrella de oro y un hueso sobre la carne',
+          'Shawarma Simulator: el döner se prende fuego']),
+}
+
+SH_STIL = """
+  /* Shawarma Simulator: das Gluehen des Grills, von fast Schwarz nach Bernstein, helle Schrift. */
+  .band.shaw { background: linear-gradient(180deg, #140A05 0%, #3A1A0A 55%, #6B3410 100%); color: #FFF3E3; }
+"""
+
+
+# ---------------------------------------------------------------------------
 # Freelancerito (4.10.2026). Nur, was die App wirklich kann (lib/l10n/app_de.arb und README im
 # App-Projekt): Stundenwert, Aufwand in fuenf Teilen, direkte Kosten, Puffer, daraus
 # Mindestpreis, Zielpreis und Premium, alles aus den eigenen Werten und ausdruecklich keine
@@ -1806,8 +1943,9 @@ def sprachleiste(sprache, pfade):
 # Seit 17.12.2026 feste Reihenfolge vom User: "cute puzzle, fumuon, shlayolotl wimmelino,
 # mitrechner zum schluss" (Karma Farmer, dort nicht genannt, steht vor Mitrechner). Die alte
 # Regel "neueste App zuerst" (20.10.) gilt damit nicht mehr. Freelancerito und Wheresome stehen
-# vorn, sind aber offline und damit ausgeblendet.
-START_APPS = [a for a in ('wheresome', 'freelancerito', 'cute-puzzle-club', 'fumuon', 'shlayolotl', 'wimmelino',
+# vorn, sind aber offline und damit ausgeblendet. Seit 18.12.2026 steht der Shawarma Simulator an dritter
+# Stelle (User: "an platz 3 bitte").
+START_APPS = [a for a in ('wheresome', 'freelancerito', 'cute-puzzle-club', 'fumuon', 'shawarma-simulator', 'shlayolotl', 'wimmelino',
                            'karma-farmer', 'mitrechner')
               if a not in AUS]
 
@@ -1954,7 +2092,7 @@ def seite(sprache):
 ''' % dict(t, sprache=sprache, pfad=PFAD[sprache],
            kopf=kopf(sprache, PFAD, t['titel'], t['beschreibung']),
            organisation=ORGANISATION,
-           sprachen=sprachleiste(sprache, PFAD), stil=STIL + FUMU_STIL + WIMM_STIL + CPC_STIL + CAPYHAUS_STIL,
+           sprachen=sprachleiste(sprache, PFAD), stil=STIL + FUMU_STIL + WIMM_STIL + CPC_STIL + SH_STIL + CAPYHAUS_STIL,
            capyroo_abschnitt=capyroo_abschnitt(sprache),
            abschnitte=''.join(start_abschnitte(sprache)[app] for app in START_APPS),
            ds_pfad=DS_PFAD[sprache], menue=apps_menue(sprache))
@@ -2048,7 +2186,12 @@ def start_abschnitte(sprache):
                t, pfad=PFAD[sprache], symbol_cpc=symbol('cute-puzzle-club'),
                mehr_cpc=t['mehr']['cute-puzzle-club'],
                shots_cpc=galerie_html('cute-puzzle-club', sprache, 'shots-cpc', start=True),
-               knoepfe_cpc=knoepfe('cute-puzzle-club', sprache))},
+               knoepfe_cpc=knoepfe('cute-puzzle-club', sprache)),
+              'shawarma-simulator': '' if 'shawarma-simulator' in AUS else SH_ABSCHNITT % dict(
+               t, pfad=PFAD[sprache], symbol_sh=symbol('shawarma-simulator'),
+               mehr_sh=t['mehr']['shawarma-simulator'],
+               shots_sh=galerie_html('shawarma-simulator', sprache, 'shots-sh', start=True),
+               knoepfe_sh=knoepfe('shawarma-simulator', sprache))},
            wimmelino='' if 'wimmelino' in AUS else WI_ABSCHNITT % dict(
                t, pfad=PFAD[sprache], symbol_wi=symbol('wimmelino'),
                mehr_wi=t['mehr']['wimmelino'], shots_wi=galerie_html('wimmelino', sprache, 'shots-wi', start=True),
@@ -2098,6 +2241,26 @@ SHLAY_ABSCHNITT = '''<section class="band shlay" id="shlayolotl" data-name="Shla
   </div>
 </section>
 
+'''
+
+SH_ABSCHNITT = '''<section class="band shaw" id="shawarma-simulator" data-name="Shawarma Simulator">
+  <div class="wrap">
+    <div class="info">
+    <div class="kopf">
+%(symbol_sh)s
+      <div>
+        <h2><a href="%(pfad)sshawarma-simulator/product/">Shawarma Simulator</a></h2>
+      </div>
+    </div>
+    <p>%(sh_text)s</p>
+    <p class="mehr"><a href="%(pfad)sshawarma-simulator/product/">%(mehr_sh)s</a></p>
+    </div>
+%(shots_sh)s
+    <div class="kaufen">
+%(knoepfe_sh)s
+    </div>
+  </div>
+</section>
 '''
 
 CPC_ABSCHNITT = '''<section class="band cpc" id="cute-puzzle-club" data-name="Cute Puzzle Club">
@@ -2335,7 +2498,8 @@ PLAY_MARKEN = {
 
 
 PLAY_URL = {'mitrechner': MITR_PLAY, 'karma-farmer': KF_PLAY, 'freelancerito': FL_PLAY, 'fumuon': FU_PLAY,
-            'wimmelino': WI_PLAY, 'capyroo-world': CW_PLAY, 'cute-puzzle-club': CPC_PLAY}
+            'wimmelino': WI_PLAY, 'capyroo-world': CW_PLAY, 'cute-puzzle-club': CPC_PLAY,
+            'shawarma-simulator': SH_PLAY}
 # Solange das offizielle Abzeichen fehlt, ein schlichter Textlink (den Namen im Text zu
 # nennen erlaubt Google ohne Abzeichen-Bedingungen).
 PLAY_TEXT = {'de': 'Auch bei Google Play', 'en': 'Also on Google Play',
@@ -2372,7 +2536,8 @@ def knoepfe(app, sprache):
             or (app == 'freelancerito' and not FL_IM_STORE)
             or (app == 'capyroo-run' and not CR_IM_STORE) or (app == 'fumuon' and not FU_IM_STORE)
             or (app == 'capyroo-world' and not CW_IM_STORE)
-            or (app == 'cute-puzzle-club' and not CPC_IM_STORE)):
+            or (app == 'cute-puzzle-club' and not CPC_IM_STORE)
+            or (app == 'shawarma-simulator' and not SH_IM_STORE)):
         html = '    <p class="soon">%s</p>' % MITR_BALD[sprache]
         # Schon bei Google Play, aber noch nicht bei Apple (Fumuon): Google Play steht trotzdem da,
         # als Abzeichen, sobald es vorliegt, sonst als Textlink.
@@ -2386,7 +2551,8 @@ def knoepfe(app, sprache):
     ziel = {'shlayolotl': SHLAY_URL[sprache], 'mitrechner': MITR_APPSTORE[sprache],
             'karma-farmer': KF_APPSTORE, 'freelancerito': FL_APPSTORE,
             'capyroo-run': CR_APPSTORE, 'fumuon': FU_APPSTORE, 'wimmelino': WI_APPSTORE,
-            'capyroo-world': CW_APPSTORE, 'cute-puzzle-club': CPC_APPSTORE}.get(app) or '#'
+            'capyroo-world': CW_APPSTORE, 'cute-puzzle-club': CPC_APPSTORE,
+            'shawarma-simulator': SH_APPSTORE}.get(app) or '#'
     html = ('    <a class="badge" href="%s">\n'
             '      <img src="/assets/img/appstore-%s.svg" alt="%s" width="120" height="40">\n'
             '    </a>' % (ziel, sprache, t['badge_alt']))
@@ -2413,7 +2579,7 @@ def produkt_seite(app, sprache):
     pfade = produkt_pfade(app)
 
     if app in ('shlayolotl', 'mitrechner', 'karma-farmer', 'freelancerito', 'capyroo-run', 'fumuon',
-               'wimmelino', 'capyroo-world', 'cute-puzzle-club'):
+               'wimmelino', 'capyroo-world', 'cute-puzzle-club', 'shawarma-simulator'):
         oben = ''
         text = ('      <p>%(erster)s</p>\n'
                 + ('      <h2>%(h2sim)s</h2>\n'
@@ -2430,7 +2596,7 @@ def produkt_seite(app, sprache):
         lead = {'shlayolotl': t['shlay_text'], 'mitrechner': t['mitr_text'], 'karma-farmer': t['kf_text'],
                 'freelancerito': t['fl_text'], 'capyroo-run': t['cr_text'], 'fumuon': t['fu_text'],
                 'wimmelino': t['wi_text'], 'capyroo-world': t['cw_text'],
-                'cute-puzzle-club': t['cpc_text']}[app]
+                'cute-puzzle-club': t['cpc_text'], 'shawarma-simulator': t['sh_text']}[app]
         # Ohne Bilderreihe keine Punkte, also auch kein Skript dafuer.
         skript = PUNKTE_SKRIPT if reihe else ''
     else:
@@ -2495,10 +2661,12 @@ def produkt_seite(app, sprache):
 ''' % dict(t, sprache=sprache, startpfad=PFAD[sprache],
            kopf=kopf(sprache, pfade, p['titel'], p['beschreibung'], bild=app),
            stil=STIL + {'capyroo-run': CAPY_STIL, 'fumuon': FUMU_STIL, 'wimmelino': WIMM_STIL,
-                         'capyroo-world': CWLD_STIL, 'cute-puzzle-club': CPC_STIL}.get(app, ''),
+                         'capyroo-world': CWLD_STIL, 'cute-puzzle-club': CPC_STIL,
+                         'shawarma-simulator': SH_STIL}.get(app, ''),
            klasse={'shlayolotl': 'shlay', 'mitrechner': 'mitr', 'karma-farmer': 'karma',
                    'freelancerito': 'freel', 'capyroo-run': 'capy', 'fumuon': 'fumu',
-                   'wimmelino': 'wimm', 'capyroo-world': 'cwld', 'cute-puzzle-club': 'cpc'}.get(app, 'where'),
+                   'wimmelino': 'wimm', 'capyroo-world': 'cwld', 'cute-puzzle-club': 'cpc',
+                   'shawarma-simulator': 'shaw'}.get(app, 'where'),
            symbol=symbol(app), oben=oben, name=NAME.get(app, app.capitalize()), lead=lead,
            text=text, unten=unten, recht_href=recht_link(app, sprache)[0], recht_text=recht_link(app, sprache)[1],
            sprachen=sprachleiste(sprache, pfade), ds_pfad=DS_PFAD[sprache],
@@ -2931,7 +3099,7 @@ if __name__ == '__main__':
     ZIEL = os.path.join(ROOT, '.vorschau') if VORSCHAU else ROOT
     if VORSCHAU:
         os.makedirs(ZIEL, exist_ok=True)
-        for teil in ('assets', 'mitrechner.html', 'karma-farmer.html', 'freelancerito.html', 'capyroo-run.html', 'fumuon.html', 'wimmelino.html', 'capyroo-world.html', 'cute-puzzle-club.html', 'shlayolotl.html',
+        for teil in ('assets', 'mitrechner.html', 'karma-farmer.html', 'freelancerito.html', 'capyroo-run.html', 'fumuon.html', 'wimmelino.html', 'capyroo-world.html', 'cute-puzzle-club.html', 'shawarma-simulator.html', 'shlayolotl.html',
                      'wheresome.html', 'impressum.html'):
             verweis = os.path.join(ZIEL, teil)
             if not os.path.lexists(verweis):

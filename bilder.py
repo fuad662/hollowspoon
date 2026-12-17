@@ -159,3 +159,13 @@ klein('cute-puzzle-club', (256, 512))
 # Bild 1 steht vorn in der Mitte (User: "das mittlere sollte schon das buchstabengitter oder
 # kreuzwortraetsel sein, NICHT das unspektakulaerste").
 galerie('cute-puzzle-club')
+
+
+# Shawarma Simulator (18.12.2026): Symbol aus dem Spiel (~/doener_spiess/store/app_store_icon_1024.png,
+# auf 512 px), Karte im Grill-Braun. Fotos: App-Store-Bilder 1, 2 und 4 (doener_spiess/store/
+# app_store_6,9/<de-DE|en-US|fr-FR|es-MX>/), hier shawarma-simulator-<sprache>-1 bis -3.
+sh = Image.open(os.path.expanduser('~/doener_spiess/store/app_store_icon_1024.png')).convert('RGB')
+sh.resize((512, 512), Image.LANCZOS).save(os.path.join(IMG, 'shawarma-simulator.png'), optimize=True)
+karte('shawarma-simulator', '#3A1A0A', rund(sh.resize((512, 512), Image.LANCZOS), 112), 380)
+klein('shawarma-simulator', (256, 512))
+galerie('shawarma-simulator')
