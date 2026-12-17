@@ -1463,9 +1463,9 @@ P['cute-puzzle-club'] = {
    pa='Leicht, Mittel oder Schwer, und dazu 1, 3 oder 5 Minuten, oder ganz ohne Zeit. Die Buchstaben '
       'sind groß, die Knöpfe auch. Bei jedem richtigen Wort klingt eine kleine Klingel. Und wenn es '
       'mal hakt, gibt es einen Tipp.',
-   shots=['Cute Puzzle Club: die Startseite',
-          'Cute Puzzle Club: ein Buchstabengitter',
-          'Cute Puzzle Club: ein Kreuzworträtsel']),
+   shots=['Cute Puzzle Club: ein Buchstabengitter',
+          'Cute Puzzle Club: ein Kreuzworträtsel',
+          'Cute Puzzle Club: die Startseite']),
   'en': _seite(
    titel='Cute Puzzle Club | German word searches and crosswords',
    beschreibung='Relaxing German word searches and crosswords: big letters, three levels, with or '
@@ -1477,9 +1477,9 @@ P['cute-puzzle-club'] = {
    h2a='At your own pace',
    pa='Easy, medium or hard, and 1, 3 or 5 minutes, or no clock at all. The letters are big, and so '
       'are the buttons. Every right word rings a little chime. And if you get stuck, there is a hint.',
-   shots=['Cute Puzzle Club: the start screen',
-          'Cute Puzzle Club: a word search',
-          'Cute Puzzle Club: a crossword']),
+   shots=['Cute Puzzle Club: a word search',
+          'Cute Puzzle Club: a crossword',
+          'Cute Puzzle Club: the start screen']),
   'fr': _seite(
    titel='Cute Puzzle Club | Mots mêlés et mots croisés en allemand',
    beschreibung='Mots mêlés et mots croisés en allemand pour se détendre : grandes lettres, trois '
@@ -1493,9 +1493,9 @@ P['cute-puzzle-club'] = {
    pa='Facile, moyen ou difficile, et 1, 3 ou 5 minutes, ou pas de chrono du tout. Les lettres sont '
       'grandes, les boutons aussi. Chaque bon mot fait sonner une petite clochette. Et si tu bloques, '
       'il y a un indice.',
-   shots=['Cute Puzzle Club : l’écran d’accueil',
-          'Cute Puzzle Club : des mots mêlés',
-          'Cute Puzzle Club : des mots croisés']),
+   shots=['Cute Puzzle Club : des mots mêlés',
+          'Cute Puzzle Club : des mots croisés',
+          'Cute Puzzle Club : l’écran d’accueil']),
   'es': _seite(
    titel='Cute Puzzle Club | Sopas de letras y crucigramas en alemán',
    beschreibung='Sopas de letras y crucigramas en alemán para relajarse: letras grandes, tres '
@@ -1507,9 +1507,9 @@ P['cute-puzzle-club'] = {
    h2a='A tu ritmo',
    pa='Fácil, medio o difícil, y 1, 3 o 5 minutos, o sin reloj. Las letras son grandes, y los botones '
       'también. Cada palabra correcta suena con una campanita. Y si te atascas, hay una pista.',
-   shots=['Cute Puzzle Club: la pantalla de inicio',
-          'Cute Puzzle Club: una sopa de letras',
-          'Cute Puzzle Club: un crucigrama']),
+   shots=['Cute Puzzle Club: una sopa de letras',
+          'Cute Puzzle Club: un crucigrama',
+          'Cute Puzzle Club: la pantalla de inicio']),
 }
 
 CPC_STIL = """

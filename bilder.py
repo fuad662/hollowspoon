@@ -155,6 +155,7 @@ cpc.resize((512, 512), Image.LANCZOS).save(os.path.join(IMG, 'cute-puzzle-club.p
 karte('cute-puzzle-club', '#ECE6FF', rund(cpc.resize((512, 512), Image.LANCZOS), 112), 380)
 klein('cute-puzzle-club', (256, 512))
 # Fotos (17.12.2026): die Rohbilder der Store-Fotos vom 16.12. (~/Projects/CutePuzzleClubApp/store/
-# roh/app_store/1_start, 2_buchstabengitter, 3_kreuzwort, iPhone 6,9 Zoll), nur Deutsch, als
-# bilder_original/cute-puzzle-club-de-1.png bis -3.png.
+# roh/app_store, iPhone 6,9 Zoll), nur Deutsch: -1 Buchstabengitter, -2 Kreuzwortraetsel, -3 Start.
+# Bild 1 steht vorn in der Mitte (User: "das mittlere sollte schon das buchstabengitter oder
+# kreuzwortraetsel sein, NICHT das unspektakulaerste").
 galerie('cute-puzzle-club')
