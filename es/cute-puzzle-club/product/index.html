@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cute Puzzle Club | Sopas de letras y crucigramas en alem&#225;n</title>
-<meta name="description" content="Sopas de letras y crucigramas en alem&#225;n para relajarse: letras grandes, tres niveles, con o sin reloj. Sin cuenta, sin seguimiento.">
+<meta name="description" content="Sopas de letras y crucigramas en alem&#225;n para relajarse: letras grandes, tres niveles, con o sin reloj.">
 <link rel="canonical" href="https://hollowspoon.app/es/cute-puzzle-club/product/">
 <link rel="alternate" hreflang="de" href="https://hollowspoon.app/cute-puzzle-club/product/">
 <link rel="alternate" hreflang="en" href="https://hollowspoon.app/en/cute-puzzle-club/product/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Hollow Spoon">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cute Puzzle Club | Sopas de letras y crucigramas en alem&#225;n">
-<meta property="og:description" content="Sopas de letras y crucigramas en alem&#225;n para relajarse: letras grandes, tres niveles, con o sin reloj. Sin cuenta, sin seguimiento.">
+<meta property="og:description" content="Sopas de letras y crucigramas en alem&#225;n para relajarse: letras grandes, tres niveles, con o sin reloj.">
 <meta property="og:url" content="https://hollowspoon.app/es/cute-puzzle-club/product/">
 <meta property="og:image" content="https://hollowspoon.app/assets/img/og-cute-puzzle-club.png">
 <meta property="og:image:width" content="1200">
@@ -278,10 +278,25 @@
       <p>Dos pasatiempos que todos conocen: en la sopa de letras buscas palabras escondidas, en el crucigrama escribes las respuestas con un teclado grande. Cada uno tiene un tema, como animales, el tiempo o profesiones, y se mezcla de nuevo cada vez: unas 2.500 palabras del d&#237;a a d&#237;a en 44 temas. Los pasatiempos est&#225;n en alem&#225;n, para quien lo habla o lo aprende.</p>
       <h2>A tu ritmo</h2>
       <p>F&#225;cil, medio o dif&#237;cil, y 1, 3 o 5 minutos, o sin reloj. Las letras son grandes, y los botones tambi&#233;n. Cada palabra correcta suena con una campanita. Y si te atascas, hay una pista.</p>
-      <h2>Anuncios solo entre medias</h2>
-      <p>Los pasatiempos son gratis. De vez en cuando sale un anuncio entre uno y otro, nunca en medio. Si no quieres ver m&#225;s, compra una vez &#171;Werbefrei&#187; (sin anuncios), sin suscripci&#243;n.</p>
-      <p>Sin cuenta, sin seguimiento. Tus ajustes se quedan en tu celular. Cute Puzzle Club est&#225; solo en alem&#225;n, para iPhone y Android.</p>
     </div>
+    <div class="carousel" id="shots">
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-1-420.avif 420w, /assets/shots/cute-puzzle-club-de-1-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-1-420.webp 420w, /assets/shots/cute-puzzle-club-de-1-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-1-420.webp" width="420" height="910" alt="Cute Puzzle Club: la pantalla de inicio" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-2-420.avif 420w, /assets/shots/cute-puzzle-club-de-2-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-2-420.webp 420w, /assets/shots/cute-puzzle-club-de-2-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-2-420.webp" width="420" height="910" alt="Cute Puzzle Club: una sopa de letras" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-3-420.avif 420w, /assets/shots/cute-puzzle-club-de-3-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-3-420.webp 420w, /assets/shots/cute-puzzle-club-de-3-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-3-420.webp" width="420" height="910" alt="Cute Puzzle Club: un crucigrama" loading="lazy" decoding="async">
+        </picture>
+    </div>
+    <div class="punkte" data-fuer="shots"></div>
     <div class="knoepfe">
     <p class="soon">Muy pronto en el App Store.</p>
     </div>
@@ -300,6 +315,34 @@
   <p class="sprachen"><a href="/cute-puzzle-club/product/" hreflang="de">Deutsch</a><a href="/en/cute-puzzle-club/product/" hreflang="en">English</a><a href="/fr/cute-puzzle-club/product/" hreflang="fr">Fran&ccedil;ais</a><span class="hier">Espa&ntilde;ol</span></p>
   <p class="marken">Apple y el logotipo de Apple son marcas comerciales de Apple Inc., registradas en EE.&nbsp;UU. y en otros pa&iacute;ses. App Store es una marca de servicio de Apple Inc.</p>
 </div>
-
+<script>
+  // Die Punkte unter der Bilderreihe, wie auf der Startseite.
+  document.querySelectorAll('.punkte').forEach(function (leiste) {
+    var reihe = document.getElementById(leiste.dataset.fuer);
+    if (!reihe) return;
+    var bilder = Array.prototype.slice.call(reihe.children);
+    var knoepfe = bilder.map(function (bild, i) {
+      var k = document.createElement('button');
+      k.type = 'button';
+      k.setAttribute('aria-label', String(i + 1));
+      k.addEventListener('click', function () {
+        reihe.scrollTo({ left: bild.offsetLeft - reihe.offsetLeft, behavior: 'smooth' });
+      });
+      leiste.appendChild(k);
+      return k;
+    });
+    function markiere() {
+      var mitte = reihe.scrollLeft + reihe.clientWidth / 2;
+      var naechster = 0, kleinster = Infinity;
+      bilder.forEach(function (bild, i) {
+        var d = Math.abs(bild.offsetLeft - reihe.offsetLeft + bild.offsetWidth / 2 - mitte);
+        if (d < kleinster) { kleinster = d; naechster = i; }
+      });
+      knoepfe.forEach(function (k, i) { k.setAttribute('aria-current', String(i === naechster)); });
+    }
+    reihe.addEventListener('scroll', markiere, { passive: true });
+    markiere();
+  });
+</script>
 </body>
 </html>

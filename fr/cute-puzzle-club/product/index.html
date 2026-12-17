@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cute Puzzle Club | Mots m&#234;l&#233;s et mots crois&#233;s en allemand</title>
-<meta name="description" content="Mots m&#234;l&#233;s et mots crois&#233;s en allemand pour se d&#233;tendre : grandes lettres, trois niveaux, avec ou sans chrono. Sans compte, sans suivi.">
+<meta name="description" content="Mots m&#234;l&#233;s et mots crois&#233;s en allemand pour se d&#233;tendre : grandes lettres, trois niveaux, avec ou sans chrono.">
 <link rel="canonical" href="https://hollowspoon.app/fr/cute-puzzle-club/product/">
 <link rel="alternate" hreflang="de" href="https://hollowspoon.app/cute-puzzle-club/product/">
 <link rel="alternate" hreflang="en" href="https://hollowspoon.app/en/cute-puzzle-club/product/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Hollow Spoon">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cute Puzzle Club | Mots m&#234;l&#233;s et mots crois&#233;s en allemand">
-<meta property="og:description" content="Mots m&#234;l&#233;s et mots crois&#233;s en allemand pour se d&#233;tendre : grandes lettres, trois niveaux, avec ou sans chrono. Sans compte, sans suivi.">
+<meta property="og:description" content="Mots m&#234;l&#233;s et mots crois&#233;s en allemand pour se d&#233;tendre : grandes lettres, trois niveaux, avec ou sans chrono.">
 <meta property="og:url" content="https://hollowspoon.app/fr/cute-puzzle-club/product/">
 <meta property="og:image" content="https://hollowspoon.app/assets/img/og-cute-puzzle-club.png">
 <meta property="og:image:width" content="1200">
@@ -278,10 +278,25 @@
       <p>Deux jeux que tout le monde conna&#238;t : dans les mots m&#234;l&#233;s, tu cherches des mots cach&#233;s ; dans les mots crois&#233;s, tu &#233;cris les r&#233;ponses avec un grand clavier. Chaque grille a un th&#232;me, comme les animaux, la m&#233;t&#233;o ou les m&#233;tiers, et elle est m&#233;lang&#233;e &#224; chaque fois : environ 2 500 mots du quotidien dans 44 th&#232;mes. Les grilles sont en allemand, pour ceux qui le parlent ou l&#8217;apprennent.</p>
       <h2>&#192; ton rythme</h2>
       <p>Facile, moyen ou difficile, et 1, 3 ou 5 minutes, ou pas de chrono du tout. Les lettres sont grandes, les boutons aussi. Chaque bon mot fait sonner une petite clochette. Et si tu bloques, il y a un indice.</p>
-      <h2>La pub seulement entre deux grilles</h2>
-      <p>Les grilles sont gratuites. De temps en temps, une pub s&#8217;affiche entre deux grilles, jamais pendant. Si tu n&#8217;en veux plus, ach&#232;te une fois &#171; Werbefrei &#187; (sans pub), sans abonnement.</p>
-      <p>Sans compte, sans suivi. Tes r&#233;glages restent sur ton t&#233;l&#233;phone. Cute Puzzle Club existe uniquement en allemand, pour iPhone et Android.</p>
     </div>
+    <div class="carousel" id="shots">
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-1-420.avif 420w, /assets/shots/cute-puzzle-club-de-1-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-1-420.webp 420w, /assets/shots/cute-puzzle-club-de-1-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-1-420.webp" width="420" height="910" alt="Cute Puzzle Club : l&#8217;&#233;cran d&#8217;accueil" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-2-420.avif 420w, /assets/shots/cute-puzzle-club-de-2-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-2-420.webp 420w, /assets/shots/cute-puzzle-club-de-2-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-2-420.webp" width="420" height="910" alt="Cute Puzzle Club : des mots m&#234;l&#233;s" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-3-420.avif 420w, /assets/shots/cute-puzzle-club-de-3-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-3-420.webp 420w, /assets/shots/cute-puzzle-club-de-3-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-3-420.webp" width="420" height="910" alt="Cute Puzzle Club : des mots crois&#233;s" loading="lazy" decoding="async">
+        </picture>
+    </div>
+    <div class="punkte" data-fuer="shots"></div>
     <div class="knoepfe">
     <p class="soon">Bient&ocirc;t sur l&rsquo;App Store.</p>
     </div>
@@ -300,6 +315,34 @@
   <p class="sprachen"><a href="/cute-puzzle-club/product/" hreflang="de">Deutsch</a><a href="/en/cute-puzzle-club/product/" hreflang="en">English</a><span class="hier">Fran&ccedil;ais</span><a href="/es/cute-puzzle-club/product/" hreflang="es">Espa&ntilde;ol</a></p>
   <p class="marken">Apple et le logo Apple sont des marques d&rsquo;Apple Inc., d&eacute;pos&eacute;es aux &Eacute;tats-Unis et dans d&rsquo;autres pays. App Store est une marque de service d&rsquo;Apple Inc.</p>
 </div>
-
+<script>
+  // Die Punkte unter der Bilderreihe, wie auf der Startseite.
+  document.querySelectorAll('.punkte').forEach(function (leiste) {
+    var reihe = document.getElementById(leiste.dataset.fuer);
+    if (!reihe) return;
+    var bilder = Array.prototype.slice.call(reihe.children);
+    var knoepfe = bilder.map(function (bild, i) {
+      var k = document.createElement('button');
+      k.type = 'button';
+      k.setAttribute('aria-label', String(i + 1));
+      k.addEventListener('click', function () {
+        reihe.scrollTo({ left: bild.offsetLeft - reihe.offsetLeft, behavior: 'smooth' });
+      });
+      leiste.appendChild(k);
+      return k;
+    });
+    function markiere() {
+      var mitte = reihe.scrollLeft + reihe.clientWidth / 2;
+      var naechster = 0, kleinster = Infinity;
+      bilder.forEach(function (bild, i) {
+        var d = Math.abs(bild.offsetLeft - reihe.offsetLeft + bild.offsetWidth / 2 - mitte);
+        if (d < kleinster) { kleinster = d; naechster = i; }
+      });
+      knoepfe.forEach(function (k, i) { k.setAttribute('aria-current', String(i === naechster)); });
+    }
+    reihe.addEventListener('scroll', markiere, { passive: true });
+    markiere();
+  });
+</script>
 </body>
 </html>

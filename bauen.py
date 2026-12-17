@@ -1423,8 +1423,8 @@ CWLD_STIL = """
 # Cute Puzzle Club (16.12.2026). Nur, was die App kann (App-Projekt ~/Projects/CutePuzzleClubApp):
 # Buchstabengitter und Kreuzwortraetsel, drei Stufen, Zeit 1, 3 oder 5 Minuten oder ohne Zeit,
 # rund 2.500 Woerter in 44 Themen, die jedes Mal neu gemischt werden, ein Klang bei jedem richtigen
-# Wort, Werbung zwischen den Raetseln (mit "Werbefrei" weg), kein Konto, kein Tracking. Die
-# Raetsel sind deutsch; die App spricht nur Deutsch. Kein Kaufpreis, wie bei den anderen Apps.
+# Wort. Werbung und "kein Konto, kein Tracking" stehen seit 17.12.2026 nicht mehr auf der Seite
+# (User: "rausnehmen bei cute"). Die Raetsel sind deutsch; die App spricht nur Deutsch. Kein Kaufpreis, wie bei den anderen Apps.
 # ---------------------------------------------------------------------------
 
 for _s, (_og, _mehr, _text, _start) in {
@@ -1454,7 +1454,7 @@ P['cute-puzzle-club'] = {
   'de': _seite(
    titel='Cute Puzzle Club | Buchstabengitter und Kreuzworträtsel',
    beschreibung='Buchstabengitter und Kreuzworträtsel zum Entspannen: große Buchstaben, drei Stufen, '
-                'mit oder ohne Zeit. Ohne Konto, ohne Tracking.',
+                'mit oder ohne Zeit.',
    erster='Zwei Rätsel, die jeder kennt: Im Buchstabengitter suchst du versteckte Wörter, beim '
           'Kreuzworträtsel trägst du die Begriffe mit einer großen Tastatur ein. Jedes Rätsel hat ein '
           'Thema, etwa Tiere, Wetter oder Berufe, und wird jedes Mal neu gemischt: rund 2.500 Wörter '
@@ -1463,18 +1463,13 @@ P['cute-puzzle-club'] = {
    pa='Leicht, Mittel oder Schwer, und dazu 1, 3 oder 5 Minuten, oder ganz ohne Zeit. Die Buchstaben '
       'sind groß, die Knöpfe auch. Bei jedem richtigen Wort klingt eine kleine Klingel. Und wenn es '
       'mal hakt, gibt es einen Tipp.',
-   h2b='Werbung nur zwischendurch',
-   pb='Die Rätsel kosten nichts. Zwischen den Rätseln kommt ab und zu Werbung, nie mittendrin. '
-      'Wer keine mehr sehen will, kauft einmal „Werbefrei“, kein Abo.',
-   letzter='Kein Konto, kein Tracking. Was du einstellst, bleibt auf deinem Handy. Cute Puzzle Club '
-           'gibt es auf Deutsch, für iPhone und Android.',
    shots=['Cute Puzzle Club: die Startseite',
           'Cute Puzzle Club: ein Buchstabengitter',
           'Cute Puzzle Club: ein Kreuzworträtsel']),
   'en': _seite(
    titel='Cute Puzzle Club | German word searches and crosswords',
    beschreibung='Relaxing German word searches and crosswords: big letters, three levels, with or '
-                'without a clock. No account, no tracking.',
+                'without a clock.',
    erster='Two puzzles everybody knows: in the word search you hunt for hidden words, in the '
           'crossword you fill in the answers with a big keyboard. Every puzzle has a theme, like '
           'animals, weather or jobs, and is shuffled anew every time: about 2,500 everyday words in '
@@ -1482,18 +1477,13 @@ P['cute-puzzle-club'] = {
    h2a='At your own pace',
    pa='Easy, medium or hard, and 1, 3 or 5 minutes, or no clock at all. The letters are big, and so '
       'are the buttons. Every right word rings a little chime. And if you get stuck, there is a hint.',
-   h2b='Ads only in between',
-   pb='The puzzles are free. Now and then an ad shows between puzzles, never in the middle of one. '
-      'If you would rather see none, buy “Werbefrei” (ad-free) once, no subscription.',
-   letzter='No account, no tracking. Your settings stay on your phone. Cute Puzzle Club is in German '
-           'only, for iPhone and Android.',
    shots=['Cute Puzzle Club: the start screen',
           'Cute Puzzle Club: a word search',
           'Cute Puzzle Club: a crossword']),
   'fr': _seite(
    titel='Cute Puzzle Club | Mots mêlés et mots croisés en allemand',
    beschreibung='Mots mêlés et mots croisés en allemand pour se détendre : grandes lettres, trois '
-                'niveaux, avec ou sans chrono. Sans compte, sans suivi.',
+                'niveaux, avec ou sans chrono.',
    erster='Deux jeux que tout le monde connaît : dans les mots mêlés, tu cherches des mots cachés ; '
           'dans les mots croisés, tu écris les réponses avec un grand clavier. Chaque grille a un thème, '
           'comme les animaux, la météo ou les métiers, et elle est mélangée à chaque fois : environ '
@@ -1503,18 +1493,13 @@ P['cute-puzzle-club'] = {
    pa='Facile, moyen ou difficile, et 1, 3 ou 5 minutes, ou pas de chrono du tout. Les lettres sont '
       'grandes, les boutons aussi. Chaque bon mot fait sonner une petite clochette. Et si tu bloques, '
       'il y a un indice.',
-   h2b='La pub seulement entre deux grilles',
-   pb='Les grilles sont gratuites. De temps en temps, une pub s’affiche entre deux grilles, jamais '
-      'pendant. Si tu n’en veux plus, achète une fois « Werbefrei » (sans pub), sans abonnement.',
-   letzter='Sans compte, sans suivi. Tes réglages restent sur ton téléphone. Cute Puzzle Club existe '
-           'uniquement en allemand, pour iPhone et Android.',
    shots=['Cute Puzzle Club : l’écran d’accueil',
           'Cute Puzzle Club : des mots mêlés',
           'Cute Puzzle Club : des mots croisés']),
   'es': _seite(
    titel='Cute Puzzle Club | Sopas de letras y crucigramas en alemán',
    beschreibung='Sopas de letras y crucigramas en alemán para relajarse: letras grandes, tres '
-                'niveles, con o sin reloj. Sin cuenta, sin seguimiento.',
+                'niveles, con o sin reloj.',
    erster='Dos pasatiempos que todos conocen: en la sopa de letras buscas palabras escondidas, en el '
           'crucigrama escribes las respuestas con un teclado grande. Cada uno tiene un tema, como '
           'animales, el tiempo o profesiones, y se mezcla de nuevo cada vez: unas 2.500 palabras del '
@@ -1522,11 +1507,6 @@ P['cute-puzzle-club'] = {
    h2a='A tu ritmo',
    pa='Fácil, medio o difícil, y 1, 3 o 5 minutos, o sin reloj. Las letras son grandes, y los botones '
       'también. Cada palabra correcta suena con una campanita. Y si te atascas, hay una pista.',
-   h2b='Anuncios solo entre medias',
-   pb='Los pasatiempos son gratis. De vez en cuando sale un anuncio entre uno y otro, nunca en medio. '
-      'Si no quieres ver más, compra una vez «Werbefrei» (sin anuncios), sin suscripción.',
-   letzter='Sin cuenta, sin seguimiento. Tus ajustes se quedan en tu celular. Cute Puzzle Club está '
-           'solo en alemán, para iPhone y Android.',
    shots=['Cute Puzzle Club: la pantalla de inicio',
           'Cute Puzzle Club: una sopa de letras',
           'Cute Puzzle Club: un crucigrama']),
@@ -2437,10 +2417,12 @@ def produkt_seite(app, sprache):
                 + ('      <h2>%(h2sim)s</h2>\n'
                    '      <p>%(psim)s</p>\n' if 'h2sim' in p else '')
                 + '      <h2>%(h2a)s</h2>\n'
-                  '      <p>%(pa)s</p>\n'
-                  '      <h2>%(h2b)s</h2>\n'
-                  '      <p>%(pb)s</p>\n'
-                  '      <p>%(letzter)s</p>') % p
+                  '      <p>%(pa)s</p>'
+                # Optional seit 17.12.2026: Cute Puzzle Club hat keinen zweiten Abschnitt und
+                # keinen Schlusssatz mehr (User: Werbung und "Kein Konto" rausnehmen).
+                + ('\n      <h2>%(h2b)s</h2>\n'
+                   '      <p>%(pb)s</p>' if 'h2b' in p else '')
+                + ('\n      <p>%(letzter)s</p>' if 'letzter' in p else '')) % p
         reihe = galerie_html(app, sprache, 'shots')
         unten = unten_html(app, sprache, 'shots')
         lead = {'shlayolotl': t['shlay_text'], 'mitrechner': t['mitr_text'], 'karma-farmer': t['kf_text'],

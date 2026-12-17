@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cute Puzzle Club | Buchstabengitter und Kreuzwortr&#228;tsel</title>
-<meta name="description" content="Buchstabengitter und Kreuzwortr&#228;tsel zum Entspannen: gro&#223;e Buchstaben, drei Stufen, mit oder ohne Zeit. Ohne Konto, ohne Tracking.">
+<meta name="description" content="Buchstabengitter und Kreuzwortr&#228;tsel zum Entspannen: gro&#223;e Buchstaben, drei Stufen, mit oder ohne Zeit.">
 <link rel="canonical" href="https://hollowspoon.app/cute-puzzle-club/product/">
 <link rel="alternate" hreflang="de" href="https://hollowspoon.app/cute-puzzle-club/product/">
 <link rel="alternate" hreflang="en" href="https://hollowspoon.app/en/cute-puzzle-club/product/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Hollow Spoon">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cute Puzzle Club | Buchstabengitter und Kreuzwortr&#228;tsel">
-<meta property="og:description" content="Buchstabengitter und Kreuzwortr&#228;tsel zum Entspannen: gro&#223;e Buchstaben, drei Stufen, mit oder ohne Zeit. Ohne Konto, ohne Tracking.">
+<meta property="og:description" content="Buchstabengitter und Kreuzwortr&#228;tsel zum Entspannen: gro&#223;e Buchstaben, drei Stufen, mit oder ohne Zeit.">
 <meta property="og:url" content="https://hollowspoon.app/cute-puzzle-club/product/">
 <meta property="og:image" content="https://hollowspoon.app/assets/img/og-cute-puzzle-club.png">
 <meta property="og:image:width" content="1200">
@@ -278,10 +278,25 @@
       <p>Zwei R&#228;tsel, die jeder kennt: Im Buchstabengitter suchst du versteckte W&#246;rter, beim Kreuzwortr&#228;tsel tr&#228;gst du die Begriffe mit einer gro&#223;en Tastatur ein. Jedes R&#228;tsel hat ein Thema, etwa Tiere, Wetter oder Berufe, und wird jedes Mal neu gemischt: rund 2.500 W&#246;rter in 44 Themen, die jeder kennt.</p>
       <h2>In deinem Tempo</h2>
       <p>Leicht, Mittel oder Schwer, und dazu 1, 3 oder 5 Minuten, oder ganz ohne Zeit. Die Buchstaben sind gro&#223;, die Kn&#246;pfe auch. Bei jedem richtigen Wort klingt eine kleine Klingel. Und wenn es mal hakt, gibt es einen Tipp.</p>
-      <h2>Werbung nur zwischendurch</h2>
-      <p>Die R&#228;tsel kosten nichts. Zwischen den R&#228;tseln kommt ab und zu Werbung, nie mittendrin. Wer keine mehr sehen will, kauft einmal &#8222;Werbefrei&#8220;, kein Abo.</p>
-      <p>Kein Konto, kein Tracking. Was du einstellst, bleibt auf deinem Handy. Cute Puzzle Club gibt es auf Deutsch, f&#252;r iPhone und Android.</p>
     </div>
+    <div class="carousel" id="shots">
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-1-420.avif 420w, /assets/shots/cute-puzzle-club-de-1-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-1-420.webp 420w, /assets/shots/cute-puzzle-club-de-1-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-1-420.webp" width="420" height="910" alt="Cute Puzzle Club: die Startseite" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-2-420.avif 420w, /assets/shots/cute-puzzle-club-de-2-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-2-420.webp 420w, /assets/shots/cute-puzzle-club-de-2-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-2-420.webp" width="420" height="910" alt="Cute Puzzle Club: ein Buchstabengitter" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-3-420.avif 420w, /assets/shots/cute-puzzle-club-de-3-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-3-420.webp 420w, /assets/shots/cute-puzzle-club-de-3-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-3-420.webp" width="420" height="910" alt="Cute Puzzle Club: ein Kreuzwortr&#228;tsel" loading="lazy" decoding="async">
+        </picture>
+    </div>
+    <div class="punkte" data-fuer="shots"></div>
     <div class="knoepfe">
     <p class="soon">Bald im App Store.</p>
     </div>
@@ -300,6 +315,34 @@
   <p class="sprachen"><span class="hier">Deutsch</span><a href="/en/cute-puzzle-club/product/" hreflang="en">English</a><a href="/fr/cute-puzzle-club/product/" hreflang="fr">Fran&ccedil;ais</a><a href="/es/cute-puzzle-club/product/" hreflang="es">Espa&ntilde;ol</a></p>
   <p class="marken">Apple und das Apple-Logo sind Marken von Apple Inc., eingetragen in den USA und anderen L&auml;ndern. App Store ist eine Dienstleistungsmarke von Apple Inc.</p>
 </div>
-
+<script>
+  // Die Punkte unter der Bilderreihe, wie auf der Startseite.
+  document.querySelectorAll('.punkte').forEach(function (leiste) {
+    var reihe = document.getElementById(leiste.dataset.fuer);
+    if (!reihe) return;
+    var bilder = Array.prototype.slice.call(reihe.children);
+    var knoepfe = bilder.map(function (bild, i) {
+      var k = document.createElement('button');
+      k.type = 'button';
+      k.setAttribute('aria-label', String(i + 1));
+      k.addEventListener('click', function () {
+        reihe.scrollTo({ left: bild.offsetLeft - reihe.offsetLeft, behavior: 'smooth' });
+      });
+      leiste.appendChild(k);
+      return k;
+    });
+    function markiere() {
+      var mitte = reihe.scrollLeft + reihe.clientWidth / 2;
+      var naechster = 0, kleinster = Infinity;
+      bilder.forEach(function (bild, i) {
+        var d = Math.abs(bild.offsetLeft - reihe.offsetLeft + bild.offsetWidth / 2 - mitte);
+        if (d < kleinster) { kleinster = d; naechster = i; }
+      });
+      knoepfe.forEach(function (k, i) { k.setAttribute('aria-current', String(i === naechster)); });
+    }
+    reihe.addEventListener('scroll', markiere, { passive: true });
+    markiere();
+  });
+</script>
 </body>
 </html>

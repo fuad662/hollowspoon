@@ -154,3 +154,7 @@ cpc = Image.open(os.path.expanduser('~/Projects/CutePuzzleClubApp/ios/Runner/Ass
 cpc.resize((512, 512), Image.LANCZOS).save(os.path.join(IMG, 'cute-puzzle-club.png'), optimize=True)
 karte('cute-puzzle-club', '#ECE6FF', rund(cpc.resize((512, 512), Image.LANCZOS), 112), 380)
 klein('cute-puzzle-club', (256, 512))
+# Fotos (17.12.2026): die Rohbilder der Store-Fotos vom 16.12. (~/Projects/CutePuzzleClubApp/store/
+# roh/app_store/1_start, 2_buchstabengitter, 3_kreuzwort, iPhone 6,9 Zoll), nur Deutsch, als
+# bilder_original/cute-puzzle-club-de-1.png bis -3.png.
+galerie('cute-puzzle-club')

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cute Puzzle Club | German word searches and crosswords</title>
-<meta name="description" content="Relaxing German word searches and crosswords: big letters, three levels, with or without a clock. No account, no tracking.">
+<meta name="description" content="Relaxing German word searches and crosswords: big letters, three levels, with or without a clock.">
 <link rel="canonical" href="https://hollowspoon.app/en/cute-puzzle-club/product/">
 <link rel="alternate" hreflang="de" href="https://hollowspoon.app/cute-puzzle-club/product/">
 <link rel="alternate" hreflang="en" href="https://hollowspoon.app/en/cute-puzzle-club/product/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Hollow Spoon">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cute Puzzle Club | German word searches and crosswords">
-<meta property="og:description" content="Relaxing German word searches and crosswords: big letters, three levels, with or without a clock. No account, no tracking.">
+<meta property="og:description" content="Relaxing German word searches and crosswords: big letters, three levels, with or without a clock.">
 <meta property="og:url" content="https://hollowspoon.app/en/cute-puzzle-club/product/">
 <meta property="og:image" content="https://hollowspoon.app/assets/img/og-cute-puzzle-club.png">
 <meta property="og:image:width" content="1200">
@@ -278,10 +278,25 @@
       <p>Two puzzles everybody knows: in the word search you hunt for hidden words, in the crossword you fill in the answers with a big keyboard. Every puzzle has a theme, like animals, weather or jobs, and is shuffled anew every time: about 2,500 everyday words in 44 themes. The puzzles are in German, so they suit German speakers and learners.</p>
       <h2>At your own pace</h2>
       <p>Easy, medium or hard, and 1, 3 or 5 minutes, or no clock at all. The letters are big, and so are the buttons. Every right word rings a little chime. And if you get stuck, there is a hint.</p>
-      <h2>Ads only in between</h2>
-      <p>The puzzles are free. Now and then an ad shows between puzzles, never in the middle of one. If you would rather see none, buy &#8220;Werbefrei&#8221; (ad-free) once, no subscription.</p>
-      <p>No account, no tracking. Your settings stay on your phone. Cute Puzzle Club is in German only, for iPhone and Android.</p>
     </div>
+    <div class="carousel" id="shots">
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-1-420.avif 420w, /assets/shots/cute-puzzle-club-de-1-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-1-420.webp 420w, /assets/shots/cute-puzzle-club-de-1-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-1-420.webp" width="420" height="910" alt="Cute Puzzle Club: the start screen" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-2-420.avif 420w, /assets/shots/cute-puzzle-club-de-2-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-2-420.webp 420w, /assets/shots/cute-puzzle-club-de-2-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-2-420.webp" width="420" height="910" alt="Cute Puzzle Club: a word search" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="/assets/shots/cute-puzzle-club-de-3-420.avif 420w, /assets/shots/cute-puzzle-club-de-3-840.avif 840w" sizes="212px">
+          <source type="image/webp" srcset="/assets/shots/cute-puzzle-club-de-3-420.webp 420w, /assets/shots/cute-puzzle-club-de-3-840.webp 840w" sizes="212px">
+          <img src="/assets/shots/cute-puzzle-club-de-3-420.webp" width="420" height="910" alt="Cute Puzzle Club: a crossword" loading="lazy" decoding="async">
+        </picture>
+    </div>
+    <div class="punkte" data-fuer="shots"></div>
     <div class="knoepfe">
     <p class="soon">Coming soon to the App Store.</p>
     </div>
@@ -300,6 +315,34 @@
   <p class="sprachen"><a href="/cute-puzzle-club/product/" hreflang="de">Deutsch</a><span class="hier">English</span><a href="/fr/cute-puzzle-club/product/" hreflang="fr">Fran&ccedil;ais</a><a href="/es/cute-puzzle-club/product/" hreflang="es">Espa&ntilde;ol</a></p>
   <p class="marken">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
 </div>
-
+<script>
+  // Die Punkte unter der Bilderreihe, wie auf der Startseite.
+  document.querySelectorAll('.punkte').forEach(function (leiste) {
+    var reihe = document.getElementById(leiste.dataset.fuer);
+    if (!reihe) return;
+    var bilder = Array.prototype.slice.call(reihe.children);
+    var knoepfe = bilder.map(function (bild, i) {
+      var k = document.createElement('button');
+      k.type = 'button';
+      k.setAttribute('aria-label', String(i + 1));
+      k.addEventListener('click', function () {
+        reihe.scrollTo({ left: bild.offsetLeft - reihe.offsetLeft, behavior: 'smooth' });
+      });
+      leiste.appendChild(k);
+      return k;
+    });
+    function markiere() {
+      var mitte = reihe.scrollLeft + reihe.clientWidth / 2;
+      var naechster = 0, kleinster = Infinity;
+      bilder.forEach(function (bild, i) {
+        var d = Math.abs(bild.offsetLeft - reihe.offsetLeft + bild.offsetWidth / 2 - mitte);
+        if (d < kleinster) { kleinster = d; naechster = i; }
+      });
+      knoepfe.forEach(function (k, i) { k.setAttribute('aria-current', String(i === naechster)); });
+    }
+    reihe.addEventListener('scroll', markiere, { passive: true });
+    markiere();
+  });
+</script>
 </body>
 </html>
