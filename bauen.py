@@ -1422,7 +1422,7 @@ CWLD_STIL = """
 # ---------------------------------------------------------------------------
 # Cute Puzzle Club (16.12.2026). Nur, was die App kann (App-Projekt ~/Projects/CutePuzzleClubApp):
 # Buchstabengitter und Kreuzwortraetsel, drei Stufen, Zeit 1, 3 oder 5 Minuten oder ohne Zeit,
-# rund 2.500 Woerter in 44 Themen, die jedes Mal neu gemischt werden, ein Klang bei jedem richtigen
+# ueber 1.000 Woerter in 20 Themen, die jedes Mal neu gemischt werden, ein Klang bei jedem richtigen
 # Wort. Werbung und "kein Konto, kein Tracking" stehen seit 17.12.2026 nicht mehr auf der Seite
 # (User: "rausnehmen bei cute"). Die Raetsel sind deutsch; die App spricht nur Deutsch. Kein Kaufpreis, wie bei den anderen Apps.
 # ---------------------------------------------------------------------------
@@ -1457,8 +1457,8 @@ P['cute-puzzle-club'] = {
                 'mit oder ohne Zeit.',
    erster='Zwei Rätsel, die jeder kennt: Im Buchstabengitter suchst du versteckte Wörter, beim '
           'Kreuzworträtsel trägst du die Begriffe mit einer großen Tastatur ein. Jedes Rätsel hat ein '
-          'Thema, etwa Tiere, Wetter oder Berufe, und wird jedes Mal neu gemischt: rund 2.500 Wörter '
-          'in 44 Themen, die jeder kennt.',
+          'Thema, etwa Tiere, Sport oder Küche, und wird jedes Mal neu gemischt: über 1.000 Wörter '
+          'in 20 Themen, die jeder kennt.',
    h2a='In deinem Tempo',
    pa='Leicht, Mittel oder Schwer, und dazu 1, 3 oder 5 Minuten, oder ganz ohne Zeit. Die Buchstaben '
       'sind groß, die Knöpfe auch. Bei jedem richtigen Wort klingt eine kleine Klingel. Und wenn es '
@@ -1472,8 +1472,8 @@ P['cute-puzzle-club'] = {
                 'without a clock.',
    erster='Two puzzles everybody knows: in the word search you hunt for hidden words, in the '
           'crossword you fill in the answers with a big keyboard. Every puzzle has a theme, like '
-          'animals, weather or jobs, and is shuffled anew every time: about 2,500 everyday words in '
-          '44 themes. The puzzles are in German, so they suit German speakers and learners.',
+          'animals, sports or the kitchen, and is shuffled anew every time: over 1,000 everyday words in '
+          '20 themes. The puzzles are in German, so they suit German speakers and learners.',
    h2a='At your own pace',
    pa='Easy, medium or hard, and 1, 3 or 5 minutes, or no clock at all. The letters are big, and so '
       'are the buttons. Every right word rings a little chime. And if you get stuck, there is a hint.',
@@ -1486,8 +1486,8 @@ P['cute-puzzle-club'] = {
                 'niveaux, avec ou sans chrono.',
    erster='Deux jeux que tout le monde connaît : dans les mots mêlés, tu cherches des mots cachés ; '
           'dans les mots croisés, tu écris les réponses avec un grand clavier. Chaque grille a un thème, '
-          'comme les animaux, la météo ou les métiers, et elle est mélangée à chaque fois : environ '
-          '2 500 mots du quotidien dans 44 thèmes. Les grilles sont en allemand, pour ceux qui le '
+          'comme les animaux, le sport ou la cuisine, et elle est mélangée à chaque fois : plus de '
+          '1 000 mots du quotidien dans 20 thèmes. Les grilles sont en allemand, pour ceux qui le '
           'parlent ou l’apprennent.',
    h2a='À ton rythme',
    pa='Facile, moyen ou difficile, et 1, 3 ou 5 minutes, ou pas de chrono du tout. Les lettres sont '
@@ -1502,8 +1502,8 @@ P['cute-puzzle-club'] = {
                 'niveles, con o sin reloj.',
    erster='Dos pasatiempos que todos conocen: en la sopa de letras buscas palabras escondidas, en el '
           'crucigrama escribes las respuestas con un teclado grande. Cada uno tiene un tema, como '
-          'animales, el tiempo o profesiones, y se mezcla de nuevo cada vez: unas 2.500 palabras del '
-          'día a día en 44 temas. Los pasatiempos están en alemán, para quien lo habla o lo aprende.',
+          'animales, deporte o cocina, y se mezcla de nuevo cada vez: más de 1.000 palabras del '
+          'día a día en 20 temas. Los pasatiempos están en alemán, para quien lo habla o lo aprende.',
    h2a='A tu ritmo',
    pa='Fácil, medio o difícil, y 1, 3 o 5 minutos, o sin reloj. Las letras son grandes, y los botones '
       'también. Cada palabra correcta suena con una campanita. Y si te atascas, hay una pista.',
