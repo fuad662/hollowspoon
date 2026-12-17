@@ -163,7 +163,7 @@ CPC_PLAY = None
 # Datum fuer <lastmod> in der Sitemap. Bewusst von Hand: wer den Inhalt einer
 # Seite aendert, setzt es hoch. Bei jedem Bau automatisch zu stempeln saehe
 # fleissig aus und sagte Google nichts, weil es dann immer "heute" hiesse.
-STAND = '2026-12-16'
+STAND = '2026-12-17'
 
 OG_LOCALE = {'de': 'de_DE', 'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES'}
 OG_BILD = {'start': '/assets/img/og-hollow-spoon.png',
@@ -1821,11 +1821,12 @@ def sprachleiste(sprache, pfade):
 
 # Reihenfolge der Apps auf der Startseite und im Menue "Apps". Capyroo Run fehlt mit
 # Absicht: die Seite steht nur unter /capyroo-run/product/ (siehe CR_APPSTORE).
-# Seit 20.10.2026 steht die neueste App immer zuerst (User: "und die neuste app immer zu erst"),
-# auf der Startseite und im Menue. Wer neu online geht, kommt also nach vorn; Freelancerito und
-# Wheresome stehen deshalb schon vorn, solange sie offline (und damit ausgeblendet) sind.
-START_APPS = [a for a in ('wheresome', 'freelancerito', 'cute-puzzle-club', 'wimmelino', 'fumuon', 'karma-farmer', 'mitrechner',
-                           'shlayolotl')
+# Seit 17.12.2026 feste Reihenfolge vom User: "cute puzzle, fumuon, shlayolotl wimmelino,
+# mitrechner zum schluss" (Karma Farmer, dort nicht genannt, steht vor Mitrechner). Die alte
+# Regel "neueste App zuerst" (20.10.) gilt damit nicht mehr. Freelancerito und Wheresome stehen
+# vorn, sind aber offline und damit ausgeblendet.
+START_APPS = [a for a in ('wheresome', 'freelancerito', 'cute-puzzle-club', 'fumuon', 'shlayolotl', 'wimmelino',
+                           'karma-farmer', 'mitrechner')
               if a not in AUS]
 
 MENUE_SKRIPT = '''<script>
