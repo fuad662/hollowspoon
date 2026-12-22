@@ -158,9 +158,9 @@ CW_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.capyroo
 # als die Regel oben). Bundle-ID und Paketname app.hollowspoon.cutepuzzleclub. Nach Apples Freigabe
 # die Adresse in CPC_APPSTORE und CPC_IM_STORE auf True. Seit 17.12.2026 bei Google Play (Produktion
 # freigegeben, Eintrag geprueft; User: "auf meiner webseite das schon aktualisieren mit dem button fuer
-# google play"), bei Apple noch in der Pruefung: "Bald im App Store." plus Google-Play-Abzeichen.
-CPC_APPSTORE = None
-CPC_IM_STORE = False
+# google play"). Seit 22.12.2026 auch im App Store (Eintrag geprueft): beide Abzeichen.
+CPC_APPSTORE = 'https://apps.apple.com/app/cute-puzzle-club/id6848336281'
+CPC_IM_STORE = True
 CPC_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.cutepuzzleclub'
 # Shawarma Simulator (18.12.2026, User: "der shawarma simulator ist noch gar nicht da auf der webseite? an
 # platz 3 bitte"): bei Google Play (Paketname app.hollowspoon.donerspit, Eintrag geprueft), im App Store
