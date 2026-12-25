@@ -268,25 +268,6 @@
   /* Shawarma Simulator: das Gluehen des Grills, von fast Schwarz nach Bernstein, helle Schrift. */
   .band.shaw { background: linear-gradient(180deg, #140A05 0%, #3A1A0A 55%, #6B3410 100%); color: #FFF3E3; }
 
-  /* Der Capyroo-Abschnitt unter der App-Reihe: Abendhimmel wie in den Spielen, zwei Karten. */
-  .band.capyhaus { background: linear-gradient(180deg, #1B1646 0%, #3C2A74 60%, #5E2A78 100%); color: #F6F1FF;
-                   margin-top: 56px; }
-  .capyhaus .zeile { font-size: 19px; margin: 0 0 34px; opacity: .9; }
-  .capyhaus .karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-  .capyhaus .karte { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
-                     border-radius: 26px; padding: 28px; }
-  .capyhaus .karte-kopf { display: flex; align-items: center; gap: 18px; color: inherit; text-decoration: none;
-                          margin-bottom: 16px; }
-  .capyhaus .karte-kopf img { width: 84px; height: 84px; border-radius: 19px; }
-  .capyhaus .karte-kopf h3 { font-size: 28px; letter-spacing: -.02em; margin: 0; }
-  .capyhaus .karte p { margin-bottom: 16px; }
-  .capyhaus .karte .soon { margin: 6px 0 0; }
-  .capyhaus .karte .badge { margin-top: 4px; }
-  @media (max-width: 720px) {
-    .capyhaus .karten { grid-template-columns: 1fr; }
-    .capyhaus .karte { padding: 22px; }
-  }
-
 </style>
 </head>
 <body>
@@ -585,28 +566,6 @@
 <button class="apps-pfeil weiter" type="button" aria-label="Next app"></button>
 </div>
 <div class="punkte apps-punkte" data-fuer="apps-reihe"></div>
-<section class="band capyhaus" id="capyroo">
-  <div class="wrap">
-    <h2>Capyroo</h2>
-    <p class="zeile">Our capybara is getting games of his own. You see them here first.</p>
-    <div class="karten">
-      <article class="karte">
-        <a class="karte-kopf" href="/en/capyroo-world/product/">
-          <img src="/assets/img/capyroo-world-256.webp" alt="" width="84" height="84">
-          <h3>Capyroo World</h3>
-        </a>
-        <p>Bring Capyroo into your room. In AR he stands on your floor, as big as you like.</p>
-        <p class="mehr"><a href="/en/capyroo-world/product/">More about Capyroo World</a></p>
-        <div class="knoepfe">
-    <p class="soon">Coming soon to the App Store.</p>
-    <a class="badge" href="https://play.google.com/store/apps/details?id=app.hollowspoon.capyrooworld">
-      <img src="/assets/img/googleplay-en.png" alt="Get it on Google Play" width="135" height="40">
-    </a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
 </main>
 
 <div class="wrap">

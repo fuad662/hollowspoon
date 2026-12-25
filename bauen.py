@@ -62,7 +62,11 @@ SITE = 'https://hollowspoon.app'
 # vor ihrem Start (User: "und auch die Supportseite"). Die Rechtsseite /freelancerito liegt trotzdem schon da (aus dem App-Repository,
 # tool/rechtsseite.py --site), weil App Store Connect sie als Datenschutz- und
 # Support-Adresse braucht.
-OFFLINE = {'wheresome', 'freelancerito'}
+# Capyroo World seit 25.12.2026 wieder offline (User: "nimm es von meiner webseite runter, den gesamten
+# reiter mit capyroo unten"): bei Google Play zurueckgezogen, im App Store nie erschienen. Weil es das
+# einzige Spiel in CAPYROO_SPIELE ist, faellt damit der ganze Capyroo-Abschnitt der Startseite weg. Die
+# Rechtsseite /capyroo-world bleibt, solange die App noch auf Handys installiert ist.
+OFFLINE = {'wheresome', 'freelancerito', 'capyroo-world'}
 # `python3 bauen.py --vorschau` baut alles, auch was offline ist, nach .vorschau/
 # (nicht im Repository). So laesst sich eine Seite ansehen, bevor sie online geht.
 VORSCHAU = '--vorschau' in sys.argv
@@ -147,6 +151,7 @@ WI_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.wimmelb
 # Capyroo World: seit 27.10.2026 bei Google Play (User: "bei capyroo wolrd kann man nun einen
 # google button auch machen"; Paketname app.hollowspoon.capyrooworld, Eintrag geprueft), bei Apple
 # noch in der Pruefung, also "Bald im App Store." plus Google-Play-Abzeichen wie bei Fumuon vorher.
+# Seit 25.12.2026 wieder offline (siehe OFFLINE), der Google-Eintrag ist zurueckgezogen.
 # Steht im Capyroo-Abschnitt der Startseite (CAPYROO_SPIELE), nicht in START_APPS. Nach Apples
 # Freigabe die Adresse in CW_APPSTORE und CW_IM_STORE auf True.
 CW_APPSTORE = None
@@ -174,7 +179,7 @@ SH_PLAY = 'https://play.google.com/store/apps/details?id=app.hollowspoon.donersp
 # Datum fuer <lastmod> in der Sitemap. Bewusst von Hand: wer den Inhalt einer
 # Seite aendert, setzt es hoch. Bei jedem Bau automatisch zu stempeln saehe
 # fleissig aus und sagte Google nichts, weil es dann immer "heute" hiesse.
-STAND = '2026-12-18'
+STAND = '2026-12-25'
 
 OG_LOCALE = {'de': 'de_DE', 'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES'}
 OG_BILD = {'start': '/assets/img/og-hollow-spoon.png',
@@ -2092,7 +2097,7 @@ def seite(sprache):
 ''' % dict(t, sprache=sprache, pfad=PFAD[sprache],
            kopf=kopf(sprache, PFAD, t['titel'], t['beschreibung']),
            organisation=ORGANISATION,
-           sprachen=sprachleiste(sprache, PFAD), stil=STIL + FUMU_STIL + WIMM_STIL + CPC_STIL + SH_STIL + CAPYHAUS_STIL,
+           sprachen=sprachleiste(sprache, PFAD), stil=STIL + FUMU_STIL + WIMM_STIL + CPC_STIL + SH_STIL + (CAPYHAUS_STIL if capyroo_abschnitt(sprache) else ''),
            capyroo_abschnitt=capyroo_abschnitt(sprache),
            abschnitte=''.join(start_abschnitte(sprache)[app] for app in START_APPS),
            ds_pfad=DS_PFAD[sprache], menue=apps_menue(sprache))
